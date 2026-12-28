@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-28T16:14:59.758Z",
+  "page": {
+    "kicker": "博客",
+    "kickerEn": "JOURNAL",
+    "title": "随手记",
+    "intro": "代码、照片、书和歌，想到哪儿写到哪儿。",
+    "emptyTitle": "暂时没有文章",
+    "emptyText": "换一个分类或关键词再试试。"
+  },
+  "categories": [
+    {
+      "id": "geek",
+      "name": "极客",
+      "en": "GEEK",
+      "desc": "代码、工具与折腾记录",
+      "color": "violet"
+    },
+    {
+      "id": "video",
+      "name": "视频",
+      "en": "FILM",
+      "desc": "电影、剧集与短片",
+      "color": "ink"
+    },
+    {
+      "id": "photography",
+      "name": "摄影",
+      "en": "PHOTOGRAPHY",
+      "desc": "拍摄记录与照片随记",
+      "color": "cyan"
+    },
+    {
+      "id": "travel",
+      "name": "旅行",
+      "en": "TRAVEL",
+      "desc": "旅途见闻与目的地记录",
+      "color": "sun"
+    },
+    {
+      "id": "reading",
+      "name": "阅读",
+      "en": "READING",
+      "desc": "读书笔记与书评",
+      "color": "coral"
+    },
+    {
+      "id": "music",
+      "name": "音乐",
+      "en": "MUSIC",
+      "desc": "歌曲、专辑与听歌随记",
+      "color": "violet"
+    },
+    {
+      "id": "engineering",
+      "name": "工学",
+      "en": "ENGINEERING",
+      "desc": "专业与工程学习记录",
+      "color": "cyan"
+    },
+    {
+      "id": "dailylife",
+      "name": "日常",
+      "en": "DAILY",
+      "desc": "日常生活与随想",
+      "color": "sun"
+    },
+    {
+      "id": "other",
+      "name": "其他",
+      "en": "MISC",
+      "desc": "未分类的项目与随记",
+      "color": "ink"
+    }
+  ],
+  "posts": [
+    {
+      "slug": "welcome-to-folio-site",
+      "title": "Folio Site 使用说明：从安装到发布第一篇",
+      "excerpt": "Folio Site 是一个自带纯 PHP 后台的个人站模板：前台零构建，后台可视化编辑，所有文案、项目、摄影与文章都保存在 JSON 文件里。",
+      "category": "geek",
+      "tags": [
+        "建站",
+        "PHP",
+        "开源"
+      ],
+      "date": "2026-01-05",
+      "cover": "assets/images/blog/cover-demo-geek.webp",
+      "coverW": 1600,
+      "coverH": 900,
+      "featured": true,
+      "content": "Folio Site 是一个**自带纯 PHP 后台的个人站模板**：前台是原生 HTML / CSS / JS，零构建、无外部依赖；后台在 `admin/` 目录，用引导向导安装，通过网页就能改文案、项目、摄影、博客、导航与主题。\n\n## 第一次部署\n\n1. 把整个目录上传到支持 PHP 7.4+ 的主机；\n2. 访问 `admin/install.php`，设置管理员密码并完成安装；\n3. 访问 `admin/` 登录后台，按左侧栏依次修改「页面文案」与「内容数据」。\n\n> 安装完成后，密码只保存在 `data/config.php` 中；`data/` 与 `uploads/` 目录都带有 `.htaccess`，禁止直接访问其中的敏感文件。\n\n## 数据放在哪里\n\n| 文件 | 内容 |\n| --- | --- |\n| `data/site.json` | 站点信息、页面文案、项目、技能、摄影作品与布局 |\n| `data/blog.json` | 博客文章与分类 |\n| `data/config.php` | 管理员密码哈希与 CSRF 密钥（仅安装时生成） |\n\n## 一段最小的自定义\n\n想改首页提示语，可以直接在后台的「首页 → 聚合模式」里改，也可以手动编辑 `assets/js/main.js` 里的默认数据：\n\n```js\naggregate: {\n  kicker: '聚合',\n  title: '序章，\\n由此**开启**。',\n  intro: '关于我、作品、摄影、博客、技能与关注，几张卡片聚合在一起；点任意一张，就进入对应的页面。',\n}\n```\n\n改完保存在后台里即可，不需要任何构建命令。"
+    },
+    {
+      "slug": "build-a-static-photo-gallery",
+      "title": "用原生 HTML 与 CSS 搭一个取景框式相册",
+      "excerpt": "不引入任何前端框架，只用 CSS Grid、aspect-ratio 与少量 JavaScript，就能做出错落网格、筛选与灯箱。",
+      "category": "geek",
+      "tags": [
+        "HTML",
+        "CSS",
+        "摄影"
+      ],
+      "date": "2025-12-18",
+      "cover": "assets/images/blog/cover-demo-code.webp",
+      "coverW": 1600,
+      "coverH": 900,
+      "featured": false,
+      "content": "相册页面最难的不是\"好看\"，而是让不同比例的照片各自找到合适的位置。这里记录 Folio Site 摄影页的三个做法。\n\n## 1. 12 栏错落网格\n\n每张作品只声明自己占几栏、用什么比例，剩下的交给 `grid-auto-flow: dense`：\n\n```css\n.gallery {\n  display: grid;\n  grid-template-columns: repeat(12, 1fr);\n  gap: 14px;\n  grid-auto-flow: dense;\n}\n.gallery .w4 { grid-column: span 4; }\n.gallery .w8 { grid-column: span 8; }\n```\n\n## 2. 取景框比例\n\n给容器一个 `aspect-ratio`，图片用 `object-fit: cover` 填满，就不会因为原始尺寸不同而跳动：\n\n- `r32` → 3 / 2\n- `r43` → 4 / 3\n- `r34` → 3 / 4\n- `r11` → 1 / 1\n\n## 3. 灯箱与键盘可达性\n\n灯箱打开时把焦点移入弹层，Esc 关闭，左右方向键切换；关闭后焦点回到触发的那张缩略图。图片的 `alt` 与说明都来自数据文件，替换作品时在后台一并填写即可。\n\n![](assets/images/blog/inline-demo-1.webp)"
+    },
+    {
+      "slug": "notes-on-natural-light",
+      "title": "自然光拍摄的几个小习惯",
+      "excerpt": "不依赖复杂布光：观察光的方向、等云散开、在正确的时段出门，是拍好日常照片最实在的三件事。",
+      "category": "photography",
+      "tags": [
+        "摄影",
+        "自然光"
+      ],
+      "date": "2025-11-30",
+      "cover": "assets/images/blog/cover-demo-light.webp",
+      "coverW": 1600,
+      "coverH": 900,
+      "featured": false,
+      "content": "这篇是示例文章，用来演示博客的文章页、分类与标签。内容与本站的占位图片一样，仅作版式示范。\n\n## 先看光，再举起相机\n\n- **方向**：侧光能带出质感，逆光适合拍轮廓与氛围；\n- **时段**：日出后与日落前的一小时，色温变化最快；\n- **等候**：云层移动的速度往往比想象中快，多等十分钟就会不一样。\n\n## 关于参数\n\n日常记录时，手动设定光圈、快门与 ISO 就够了：\n\n1. 先把 ISO 放在较低的值；\n2. 用光圈决定景深；\n3. 最后调整快门，保证手持不糊。\n\n> 照片里留下的不只是画面，还有按下快门那一刻的选择。"
+    },
+    {
+      "slug": "reading-notes-demo-book",
+      "title": "读《示例之书》：关于记录与整理",
+      "excerpt": "一本虚构的示例书评：我们把信息收藏得越来越多，真正被整理和回看的却越来越少。",
+      "category": "reading",
+      "tags": [
+        "阅读",
+        "笔记"
+      ],
+      "date": "2025-11-12",
+      "cover": "assets/images/blog/cover-demo-reading.webp",
+      "coverW": 1600,
+      "coverH": 900,
+      "featured": false,
+      "content": "《示例之书》是为开源模板准备的虚构书评，用来展示阅读分类与长段落排版。\n\n## 收藏不等于拥有\n\n书里有一个观点很有意思：**收藏是一种动作，整理才是一种能力。** 我们习惯把文章、链接和想法存进收藏夹，却很少再打开第二次。\n\n## 三个可以马上用上的做法\n\n- 每周固定一个时间，回看本周保存的内容；\n- 每篇笔记只保留一句自己的话；\n- 给每一条笔记补上出处，方便以后引用。\n\n书不厚，读起来很快，但留下的问题值得慢慢想。"
+    },
+    {
+      "slug": "a-weekend-playlist",
+      "title": "周末歌单：适合写代码时听的六张专辑",
+      "excerpt": "一张虚构的周末歌单：没有歌词分心，节奏稳定，适合长时间专注时放在背景里。",
+      "category": "music",
+      "tags": [
+        "音乐",
+        "歌单"
+      ],
+      "date": "2025-10-26",
+      "cover": "assets/images/blog/cover-demo-music.webp",
+      "coverW": 1600,
+      "coverH": 900,
+      "featured": false,
+      "content": "这是一篇示例歌单，所有专辑名均为虚构，用来展示音乐分类与列表排版。\n\n1. **《清晨的窗》** —— 钢琴与弦乐，适合刚开始工作的半小时；\n2. **《慢速环线》** —— 稳定的鼓点，写重复性任务时不错；\n3. **《纸与笔》** —— 原声吉他为主，下午犯困的时候听；\n4. **《海边电台》** —— 环境音与合成器，适合收尾；\n5. **《夜行列车》** —— 节奏偏慢，适合整理笔记；\n6. **《白色房间》** —— 极简电子，循环一整天也不吵。\n\n> 写代码时听什么并不重要，重要的是它不会把你从手上的事情里拉出来。"
+    },
+    {
+      "slug": "city-walk-demo",
+      "title": "城市漫步：用半天时间走一条没走过的路",
+      "excerpt": "不查攻略、不设目的地，带上相机和一瓶水，从熟悉的路口拐向相反的方向。",
+      "category": "daily",
+      "tags": [
+        "旅行",
+        "日常"
+      ],
+      "date": "2025-10-08",
+      "cover": "assets/images/blog/cover-demo-city.webp",
+      "coverW": 1600,
+      "coverH": 900,
+      "featured": false,
+      "content": "这是一篇示例文章，用来演示日常分类与图文排版。\n\n## 出发之前\n\n- 选一个熟悉的路口，拐向平时不会走的方向；\n- 手机充满电，相机只带一支定焦；\n- 不设目的地，走到累了就找地方坐一会儿。\n\n## 路上会看到什么\n\n菜市场的招牌、老楼外墙上的管道、傍晚亮起来的橱窗——这些平时被忽略的东西，换一条路就全都冒了出来。拍照只是借口，真正的收获是慢下来的那半天。\n\n如果想把这样的半日记下来，可以建一个「日常」分类，配上两三张照片与一段简单的文字。"
+    }
+  ]
+}

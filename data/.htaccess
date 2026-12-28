@@ -1,0 +1,17 @@
+# 只允许前台读取 site.json 与 blog.json；config.php、backups/ 与临时文件一律禁止外部访问
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>
+<FilesMatch "^(site|blog)\.json$">
+  <IfModule mod_authz_core.c>
+    Require all granted
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Allow from all
+  </IfModule>
+</FilesMatch>

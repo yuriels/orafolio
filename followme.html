@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关注 · LINYAO 林爻</title>
+  <meta name="description" content="在别处找到 Lin Yao：GitHub、B 站、微博、知乎、博客等十四个平台，以及微信 / QQ 二维码。">
+  <meta name="theme-color" content="#F3F4F8">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/SmileySans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="follow">
+
+<svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+  <symbol id="ico-mark" viewBox="0 0 64 64">
+    <rect width="64" height="64" fill="currentColor"/>
+    <path d="M17 17l15 18 15-18M32 35v15" fill="none" stroke="#F3F4F8" stroke-width="6" stroke-linecap="square"/>
+    <rect x="46" y="12" width="7" height="7" fill="#FFD447"/>
+  </symbol>
+  <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="ico-arrow-ne" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="ico-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+  <symbol id="ico-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="ico-copy" viewBox="0 0 24 24">
+    <rect x="8" y="8" width="12" height="12" rx="1"/>
+    <path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>
+  </symbol>
+  <symbol id="ico-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="ico-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header" id="site-header">
+  <div class="container header__inner">
+    <a class="brand" href="index.html" aria-label="LINYAO 林爻，回到首页">
+      <svg class="brand__mark" aria-hidden="true"><use href="#ico-mark"></use></svg>
+      <span class="brand__word" data-bind="site.brandWord">LINYAO</span>
+      <span class="brand__cn"><span data-bind="site.brandCn">林爻</span> · <span data-bind="site.brandTagline">在代码与镜头之间闲逛</span></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html" data-nav="home">首页</a>
+      <a href="blog.html" data-nav="blog">博客</a>
+      <a href="works.html" data-nav="works">项目</a>
+      <a href="photo.html" data-nav="photo">摄影</a>
+      <a href="service.html" data-nav="service">技能</a>
+      <a href="about.html" data-nav="about">关于</a>
+      <a href="followme.html" data-nav="follow" aria-current="page">关注</a>
+    </nav>
+    <a class="header__cta" href="contact.html">联系我</a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="打开菜单">
+      <svg class="menu-toggle__open" aria-hidden="true"><use href="#ico-menu"></use></svg>
+      <svg class="menu-toggle__close" aria-hidden="true"><use href="#ico-close"></use></svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <nav class="mobile-menu__nav" aria-label="移动端导航">
+    <a href="index.html" data-nav="home"><span>首页</span><small>HOME</small></a>
+    <a href="blog.html" data-nav="blog"><span>博客</span><small>JOURNAL</small></a>
+    <a href="works.html" data-nav="works"><span>项目</span><small>PROJECTS</small></a>
+    <a href="photo.html" data-nav="photo"><span>摄影</span><small>PHOTO</small></a>
+    <a href="service.html" data-nav="service"><span>技能</span><small>SKILLS</small></a>
+    <a href="about.html" data-nav="about"><span>关于</span><small>ABOUT</small></a>
+    <a href="followme.html" data-nav="follow" aria-current="page"><span>关注</span><small>FOLLOW</small></a>
+    <a href="contact.html"><span>联系</span><small>CONTACT · <em data-bind="home.contact.emails.0">hello@example.com</em></small></a>
+  </nav>
+  <p class="mobile-menu__foot"><span data-bind="site.brandWord">LINYAO</span> <span data-bind="site.brandCn">林爻</span> · <span data-bind="site.brandTagline">在代码与镜头之间闲逛</span></p>
+</div>
+
+<main id="main">
+
+  <!-- ======================= 页头 ======================= -->
+  <section class="page-hero" aria-labelledby="page-title" data-block="hero">
+    <div class="container">
+      <div class="page-hero__meta">
+        <span data-bind="followPage.metaLeft">LINYAO / FOLLOW</span>
+        <span data-bind="followPage.metaRight">14 PLATFORMS · 公众号【示例笔记】</span>
+      </div>
+      <div class="page-hero__grid">
+        <div>
+          <p class="kicker"><i aria-hidden="true"></i><span data-bind="followPage.kicker">关注我</span> <em data-bind="followPage.kickerEn">FOLLOW</em></p>
+          <h1 class="display" id="page-title" data-bind="followPage.title" data-rich="mark">这些地方，<br><mark>都能找我</mark>。</h1>
+        </div>
+        <p class="page-hero__intro" data-bind="followPage.intro">平台不少，常驻的就那几个。写信可以发到 hello@example.com；日常碎碎念主要在公众号【示例笔记】。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 关于网站 + 社交 ======================= -->
+  <section class="section section--tight" aria-label="关于网站与社交媒体" data-block="about">
+    <div class="container">
+
+      <div class="about-site">
+        <h2 class="about-site__title reveal" data-bind="followPage.aboutTitle" data-rich="mark">关于这个站，<br>还有 <mark>我</mark>。</h2>
+        <div class="reveal" style="--delay:.08s">
+          <div data-render="paras" data-path="followPage.aboutParas" data-pclass="about-site__text">
+            <p class="about-site__text">你好，我是林爻，24 岁，白天写代码，晚上看闲书，周末带着相机出门。对新鲜的东西总是手痒，想自己动手试一试。</p>
+            <p class="about-site__text">这里记录做过的项目、拍下的照片，还有读书和听歌时冒出来的念头。更新随缘，但每篇都是认真写的。</p>
+            <p class="about-site__text">如果这里有哪篇让你觉得有意思，欢迎从下面任意入口找到我，或者直接 <a class="text-link" href="mailto:hello@example.com" style="font-size:inherit">写封邮件</a>。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="social-head reveal">
+        <h2 data-bind="followPage.headTitle">常驻的平台</h2>
+        <span data-bind="followPage.headMeta">14 PLATFORMS / 点击前往</span>
+      </div>
+
+      <div class="social-grid" data-render="social" data-path="social">
+        <!-- JS 渲染 -->
+      </div>
+
+      <div class="section__more reveal">
+        <a class="text-link" href="qrcode.html" data-bind-href="followPage.moreHref"><span data-bind="followPage.moreLabel">扫码加微信或 QQ</span> <i aria-hidden="true">→</i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= GitHub 横幅 ======================= -->
+  <section class="section section--tight" aria-label="GitHub" data-block="github">
+    <div class="container">
+      <a class="gh-band reveal" href="https://github.com/linyao-example?tab=repositories" target="_blank" rel="noopener noreferrer" data-bind-href="followPage.ghHref">
+        <span class="gh-band__copy">
+          <span class="gh-band__kicker" data-bind="followPage.ghKicker">GITHUB · @LINYAO</span>
+          <span class="gh-band__title" data-bind="followPage.ghTitle" data-rich="mark">更新最勤的地方，<mark>其实是这里</mark>。</span>
+        </span>
+        <span class="gh-band__arrow" aria-hidden="true"><svg><use href="#ico-arrow-ne"></use></svg></span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="index.html" aria-label="LINYAO 林爻，回到首页">
+          <svg class="brand__mark" aria-hidden="true"><use href="#ico-mark"></use></svg>
+          <span class="brand__word" data-bind="site.brandWord">LINYAO</span>
+          <span class="brand__cn" data-bind="site.brandCn">林爻</span>
+        </a>
+        <p data-bind="site.footerAbout">林爻的个人站：写点小工具，拍点照片，记点笔记。欢迎随便逛逛。</p>
+      </div>
+      <div class="footer__col">
+        <h3>站内 / SITEMAP</h3>
+        <a href="index.html">首页</a>
+        <a href="blog.html">博客</a>
+        <a href="works.html">项目</a>
+        <a href="photo.html">摄影</a>
+        <a href="service.html">技能</a>
+        <a href="about.html">关于</a>
+        <a href="followme.html">关注</a>
+        <a href="contact.html">联系</a>
+      </div>
+      <div class="footer__col">
+        <h3>项目 / PROJECTS</h3>
+        <div data-render="links" data-path="site.footerProjects"><!-- JS 渲染 --></div>
+      </div>
+      <div class="footer__col">
+        <h3>找到我 / ELSEWHERE</h3>
+        <div data-render="links" data-path="site.footerElsewhere"><!-- JS 渲染 --></div>
+      </div>
+    </div>
+    <div class="footer__base">
+      <p>© <span id="year">2026</span> <span data-bind="site.copyright">LINYAO · 林爻　保留所有权利</span></p>
+      <button class="footer__top-link" type="button" data-top>回到顶部 <svg aria-hidden="true"><use href="#ico-arrow-up"></use></svg></button>
+    </div>
+    <div class="footer__beian" aria-label="备案信息" data-render="beian" data-path="site.beian">
+      <!-- JS 渲染 -->
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="to-top" type="button" aria-label="回到页面顶部">
+  <svg aria-hidden="true"><use href="#ico-arrow-up"></use></svg>
+</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

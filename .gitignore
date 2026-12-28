@@ -1,0 +1,11 @@
+# 本地安装后生成的敏感文件（不要提交到仓库）
+/data/config.php
+/data/config.php.tmp-*
+/data/backups/
+/data/pixora-media.json
+/data/tmp-*
+/data/*.tmp*
+/uploads/*
+!/uploads/.htaccess
+!/uploads/index.html
+/admin/.folio-update-*

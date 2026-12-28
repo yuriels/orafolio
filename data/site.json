@@ -1,0 +1,1809 @@
+{
+  "version": 2,
+  "updatedAt": "2026-12-28T16:36:20.124Z",
+  "works": [
+    {
+      "slug": "above-clouds",
+      "zh": "晨雾山脊",
+      "en": "Misty Ridge",
+      "cat": "landscape",
+      "place": "北岭",
+      "spot": "望星台",
+      "year": "2025",
+      "exif": [
+        "35mm",
+        "f/8",
+        "1/250s",
+        "ISO 100"
+      ],
+      "size": "w8",
+      "ratio": "r32",
+      "offset": false,
+      "cw": 1400,
+      "ch": 933,
+      "alt": "清晨薄雾缠绕的山脊与远处山峰",
+      "desc": "天刚亮就爬上观景台，雾从谷底缓慢升起来，几分钟后整片山脊都露了出来。",
+      "card": "assets/images/frames/above-clouds-card.webp",
+      "full": "assets/images/frames/above-clouds-full.webp"
+    },
+    {
+      "slug": "distant-hills",
+      "zh": "层峦",
+      "en": "Layered Hills",
+      "cat": "landscape",
+      "place": "南屿",
+      "spot": "溪口",
+      "year": "2025",
+      "exif": [
+        "50mm",
+        "f/5.6",
+        "1/500s",
+        "ISO 100"
+      ],
+      "size": "w4",
+      "ratio": "r34",
+      "offset": true,
+      "cw": 980,
+      "ch": 1307,
+      "alt": "层层叠叠的青色山峦与山脚田野",
+      "desc": "午后站在田埂上远望，山的颜色一层比一层浅，像用淡墨慢慢晕开的。",
+      "card": "assets/images/frames/distant-hills-card.webp",
+      "full": "assets/images/frames/distant-hills-full.webp"
+    },
+    {
+      "slug": "lake-heart",
+      "zh": "静湖",
+      "en": "Still Lake",
+      "cat": "landscape",
+      "place": "西原",
+      "spot": "月牙湖",
+      "year": "2024",
+      "exif": [
+        "24mm",
+        "f/9",
+        "1/125s",
+        "ISO 100"
+      ],
+      "size": "w5",
+      "ratio": "r43",
+      "offset": false,
+      "cw": 1300,
+      "ch": 975,
+      "alt": "平静湖面上的小船与环湖树林",
+      "desc": "湖面几乎没有风，小船划过时只留下一道慢慢散开的水痕。",
+      "card": "assets/images/frames/lake-heart-card.webp",
+      "full": "assets/images/frames/lake-heart-full.webp"
+    },
+    {
+      "slug": "first-light",
+      "zh": "峰顶微光",
+      "en": "First Glow",
+      "cat": "landscape",
+      "place": "高原",
+      "spot": "雪岭",
+      "year": "2024",
+      "exif": [
+        "70mm",
+        "f/8",
+        "1/160s",
+        "ISO 100"
+      ],
+      "size": "w4",
+      "ratio": "r43",
+      "offset": true,
+      "cw": 1300,
+      "ch": 975,
+      "alt": "朝阳染成金色的雪山峰顶",
+      "desc": "在寒风里等了半个多小时，第一束阳光只照亮了山顶一小会儿。",
+      "card": "assets/images/frames/first-light-card.webp",
+      "full": "assets/images/frames/first-light-full.webp"
+    },
+    {
+      "slug": "coastline",
+      "zh": "潮间带",
+      "en": "Tide Line",
+      "cat": "landscape",
+      "place": "东岸",
+      "spot": "白石滩",
+      "year": "2025",
+      "exif": [
+        "28mm",
+        "f/11",
+        "1/60s",
+        "ISO 64"
+      ],
+      "size": "w3",
+      "ratio": "r34",
+      "offset": false,
+      "cw": 980,
+      "ch": 1307,
+      "alt": "退潮后的礁石与拍岸浪花",
+      "desc": "退潮后露出的礁石上还挂着水珠，浪一下一下拍过来，声音很规律。",
+      "card": "assets/images/frames/coastline-card.webp",
+      "full": "assets/images/frames/coastline-full.webp"
+    },
+    {
+      "slug": "among-mountains",
+      "zh": "山谷小屋",
+      "en": "Valley Cabin",
+      "cat": "landscape",
+      "place": "北境",
+      "spot": "青松谷",
+      "year": "2024",
+      "exif": [
+        "35mm",
+        "f/8",
+        "1/320s",
+        "ISO 100"
+      ],
+      "size": "w8",
+      "ratio": "r32",
+      "offset": false,
+      "cw": 1400,
+      "ch": 933,
+      "alt": "山谷里的木屋与远处的雪山",
+      "desc": "车沿着山谷慢慢开，窗外的木屋、草坡和雪山像幻灯片一样往后退。",
+      "card": "assets/images/frames/among-mountains-card.webp",
+      "full": "assets/images/frames/among-mountains-full.webp"
+    },
+    {
+      "slug": "kyoto-dusk",
+      "zh": "灯笼街",
+      "en": "Lantern Lane",
+      "cat": "architecture",
+      "place": "东洲",
+      "spot": "枫川",
+      "year": "2025",
+      "exif": [
+        "50mm",
+        "f/2.8",
+        "1/125s",
+        "ISO 400"
+      ],
+      "size": "w4",
+      "ratio": "r34",
+      "offset": true,
+      "cw": 980,
+      "ch": 1307,
+      "alt": "黄昏中亮起灯笼的老街与木屋",
+      "desc": "天色刚暗，屋檐下的灯笼一盏盏亮起来，石板路上的人影被拉得很长。",
+      "card": "assets/images/frames/kyoto-dusk-card.webp",
+      "full": "assets/images/frames/kyoto-dusk-full.webp"
+    },
+    {
+      "slug": "colosseum",
+      "zh": "石拱之间",
+      "en": "Between Arches",
+      "cat": "architecture",
+      "place": "南陆",
+      "spot": "石城",
+      "year": "2024",
+      "exif": [
+        "24mm",
+        "f/7.1",
+        "1/250s",
+        "ISO 100"
+      ],
+      "size": "w5",
+      "ratio": "r43",
+      "offset": false,
+      "cw": 1300,
+      "ch": 975,
+      "alt": "阳光穿过古老石拱的斑驳光影",
+      "desc": "下午的阳光从拱门斜射进来，把灰白的石头切成一格一格的明暗。",
+      "card": "assets/images/frames/colosseum-card.webp",
+      "full": "assets/images/frames/colosseum-full.webp"
+    },
+    {
+      "slug": "rialto",
+      "zh": "水巷",
+      "en": "Canal Lanes",
+      "cat": "architecture",
+      "place": "南陆",
+      "spot": "水巷城",
+      "year": "2024",
+      "exif": [
+        "35mm",
+        "f/5.6",
+        "1/200s",
+        "ISO 200"
+      ],
+      "size": "w4",
+      "ratio": "r11",
+      "offset": true,
+      "cw": 1100,
+      "ch": 1100,
+      "alt": "运河上的小船与两岸老房子的倒影",
+      "desc": "桥上看下去，船和房子一起倒映在水里，偶尔被风吹皱又恢复原样。",
+      "card": "assets/images/frames/rialto-card.webp",
+      "full": "assets/images/frames/rialto-full.webp"
+    },
+    {
+      "slug": "white-blue",
+      "zh": "蓝顶小屋",
+      "en": "Blue Domes",
+      "cat": "architecture",
+      "place": "爱蓝",
+      "spot": "白石岛",
+      "year": "2025",
+      "exif": [
+        "50mm",
+        "f/8",
+        "1/400s",
+        "ISO 100"
+      ],
+      "size": "w3",
+      "ratio": "r34",
+      "offset": false,
+      "cw": 980,
+      "ch": 1307,
+      "alt": "白墙蓝顶的房子与远处的大海",
+      "desc": "白墙、蓝顶、蓝海，颜色干净得像刚洗过一样。台阶一路往下，通向海边。",
+      "card": "assets/images/frames/white-blue-card.webp",
+      "full": "assets/images/frames/white-blue-full.webp"
+    },
+    {
+      "slug": "angles",
+      "zh": "玻璃幕墙",
+      "en": "Glass Lines",
+      "cat": "architecture",
+      "place": "中陆",
+      "spot": "折城",
+      "year": "2025",
+      "exif": [
+        "24mm",
+        "f/8",
+        "1/500s",
+        "ISO 100"
+      ],
+      "size": "w8",
+      "ratio": "r169",
+      "offset": false,
+      "cw": 1400,
+      "ch": 788,
+      "alt": "现代建筑玻璃与钢结构的几何线条",
+      "desc": "抬头看见玻璃幕墙把天空切成好几个三角形，云从里面慢慢飘过去。",
+      "card": "assets/images/frames/angles-card.webp",
+      "full": "assets/images/frames/angles-full.webp"
+    },
+    {
+      "slug": "london-dusk",
+      "zh": "河畔暮色",
+      "en": "Riverside Dusk",
+      "cat": "city",
+      "place": "雾岛",
+      "spot": "钟城",
+      "year": "2025",
+      "exif": [
+        "35mm",
+        "f/4",
+        "1/125s",
+        "ISO 400"
+      ],
+      "size": "w4",
+      "ratio": "r43",
+      "offset": true,
+      "cw": 1300,
+      "ch": 975,
+      "alt": "黄昏时分的河畔城市天际线",
+      "desc": "河边天色从橘色转成深蓝只花了十分钟，桥上的灯刚刚亮起。",
+      "card": "assets/images/frames/london-dusk-card.webp",
+      "full": "assets/images/frames/london-dusk-full.webp"
+    },
+    {
+      "slug": "skyline",
+      "zh": "高楼之间",
+      "en": "High Rise",
+      "cat": "city",
+      "place": "西洲",
+      "spot": "云港",
+      "year": "2024",
+      "exif": [
+        "70mm",
+        "f/8",
+        "1/250s",
+        "ISO 200"
+      ],
+      "size": "w5",
+      "ratio": "r43",
+      "offset": false,
+      "cw": 1300,
+      "ch": 975,
+      "alt": "隔水相望的城市高楼群",
+      "desc": "从对岸看过去，楼一栋挨着一栋，天黑之后每一扇窗都像一个小故事。",
+      "card": "assets/images/frames/skyline-card.webp",
+      "full": "assets/images/frames/skyline-full.webp"
+    },
+    {
+      "slug": "seine-evening",
+      "zh": "石桥晚风",
+      "en": "Bridge Evening",
+      "cat": "city",
+      "place": "长河",
+      "spot": "花城",
+      "year": "2024",
+      "exif": [
+        "50mm",
+        "f/5.6",
+        "1/160s",
+        "ISO 200"
+      ],
+      "size": "w4",
+      "ratio": "r43",
+      "offset": true,
+      "cw": 1300,
+      "ch": 975,
+      "alt": "傍晚河畔的老建筑与石桥",
+      "desc": "坐在河堤上吹了会儿风，桥上的行人来来往往，河水一点也不着急。",
+      "card": "assets/images/frames/seine-evening-card.webp",
+      "full": "assets/images/frames/seine-evening-full.webp"
+    },
+    {
+      "slug": "from-above",
+      "zh": "红瓦之上",
+      "en": "Over Red Roofs",
+      "cat": "city",
+      "place": "南陆",
+      "spot": "红瓦城",
+      "year": "2024",
+      "exif": [
+        "24mm",
+        "f/9",
+        "1/320s",
+        "ISO 100"
+      ],
+      "size": "w3",
+      "ratio": "r34",
+      "offset": false,
+      "cw": 980,
+      "ch": 1307,
+      "alt": "从高处俯瞰的红瓦老城屋顶",
+      "desc": "爬到高处的钟楼往下看，红屋顶一直铺到山脚，颜色被夕阳晒得发亮。",
+      "card": "assets/images/frames/from-above-card.webp",
+      "full": "assets/images/frames/from-above-full.webp"
+    },
+    {
+      "slug": "two-cups",
+      "zh": "下午的咖啡",
+      "en": "Two Cups",
+      "cat": "daily",
+      "place": "南屿",
+      "spot": "晴川",
+      "year": "2025",
+      "exif": [
+        "35mm",
+        "f/2.8",
+        "1/200s",
+        "ISO 200"
+      ],
+      "size": "w4",
+      "ratio": "r11",
+      "offset": false,
+      "cw": 1100,
+      "ch": 1100,
+      "alt": "阳光下木桌上的两杯咖啡",
+      "desc": "路边小店的两杯咖啡，桌沿被下午的太阳晒得暖暖的，坐在那儿发了很久的呆。",
+      "card": "assets/images/frames/two-cups-card.webp",
+      "full": "assets/images/frames/two-cups-full.webp"
+    },
+    {
+      "slug": "lemons",
+      "zh": "窗台的柠檬",
+      "en": "Lemon Light",
+      "cat": "daily",
+      "place": "东岸",
+      "spot": "芳洲",
+      "year": "2025",
+      "exif": [
+        "50mm",
+        "f/4",
+        "1/500s",
+        "ISO 100"
+      ],
+      "size": "w4",
+      "ratio": "r45",
+      "offset": true,
+      "cw": 1040,
+      "ch": 1300,
+      "alt": "阳光下的柠檬与玻璃盘",
+      "desc": "窗台上摆着刚买的柠檬，阳光透过来，连果皮的纹理都看得很清楚。",
+      "card": "assets/images/frames/lemons-card.webp",
+      "full": "assets/images/frames/lemons-full.webp"
+    },
+    {
+      "slug": "backstreet",
+      "zh": "小巷傍晚",
+      "en": "Alley Dusk",
+      "cat": "daily",
+      "place": "东洲",
+      "spot": "浪花町",
+      "year": "2025",
+      "exif": [
+        "35mm",
+        "f/2.8",
+        "1/80s",
+        "ISO 800"
+      ],
+      "size": "w4",
+      "ratio": "r34",
+      "offset": false,
+      "cw": 980,
+      "ch": 1307,
+      "alt": "窄巷里的招牌、电线与下班的人",
+      "desc": "拐进一条小巷，头顶的电线和招牌把天空切成细长的一条，有人正拎着包往家走。",
+      "card": "assets/images/frames/backstreet-card.webp",
+      "full": "assets/images/frames/backstreet-full.webp"
+    },
+    {
+      "slug": "camp-night",
+      "zh": "湖边露营",
+      "en": "Lakeside Night",
+      "cat": "daily",
+      "place": "南屿",
+      "spot": "镜月湖",
+      "year": "2024",
+      "exif": [
+        "24mm",
+        "f/2.8",
+        "4s",
+        "ISO 1600"
+      ],
+      "size": "w5",
+      "ratio": "r43",
+      "offset": true,
+      "cw": 1300,
+      "ch": 975,
+      "alt": "湖畔亮着灯的帐篷与星空",
+      "desc": "帐篷搭好时天已经全黑，抬头能看到很多星星。炉子上的水开了，今晚就睡这儿。",
+      "card": "assets/images/frames/camp-night-card.webp",
+      "full": "assets/images/frames/camp-night-full.webp"
+    },
+    {
+      "slug": "together",
+      "zh": "海边的下午",
+      "en": "By the Sea",
+      "cat": "daily",
+      "place": "东岸",
+      "spot": "望潮",
+      "year": "2025",
+      "exif": [
+        "50mm",
+        "f/5.6",
+        "1/500s",
+        "ISO 100"
+      ],
+      "size": "w7",
+      "ratio": "r32",
+      "offset": false,
+      "cw": 1400,
+      "ch": 933,
+      "alt": "海边并肩坐着的人与远处的海",
+      "desc": "海边有两个人并肩坐着看了很久的海，没有回头，我也没去打扰。",
+      "card": "assets/images/frames/together-card.webp",
+      "full": "assets/images/frames/together-full.webp"
+    }
+  ],
+  "viewfinder": [
+    "above-clouds",
+    "lemons",
+    "lake-heart",
+    "kyoto-dusk",
+    "coastline"
+  ],
+  "journey": {
+    "enabled": true,
+    "metaLeft": "JOURNEY / 专题 01",
+    "metaRight": "NORTHBOUND · 5 FRAMES · 1,860 KM",
+    "kicker": "专题 / JOURNEY 01",
+    "titleLine1": "向北开，",
+    "titleLine2": "直到看见星河。",
+    "accent": "星河",
+    "en": "HEAD NORTH, UNTIL THE STARS SHOW UP.",
+    "desc": "五天，一千八百多公里。从城市出发，沿着公路一路向北，穿过草原和戈壁，夜里在湖边露营看星星。没拍什么了不起的照片，只记下了路上遇见的光。",
+    "route": {
+      "capLeft": "R-03 / R-07 · 海拔 300 — 2,400 m",
+      "capRight": "1,860 KM",
+      "stops": [
+        {
+          "name": "起点城",
+          "x": 12,
+          "y": 64
+        },
+        {
+          "name": "风车镇",
+          "x": 82,
+          "y": 50
+        },
+        {
+          "name": "镜月湖",
+          "x": 148,
+          "y": 32
+        },
+        {
+          "name": "白桦林",
+          "x": 218,
+          "y": 42
+        },
+        {
+          "name": "北望台",
+          "x": 308,
+          "y": 14
+        }
+      ]
+    },
+    "specs": [
+      {
+        "k": "路线",
+        "v": "起点城 → 风车镇 → 镜月湖 → 白桦林 → 北望台"
+      },
+      {
+        "k": "里程",
+        "v": "1,860 km"
+      },
+      {
+        "k": "时间",
+        "v": "5 天 · 夏季"
+      },
+      {
+        "k": "画面",
+        "v": "5 帧 · 自然光"
+      }
+    ],
+    "frames": [
+      {
+        "slug": "above-clouds",
+        "w": 520,
+        "r": "3 / 2",
+        "drop": false
+      },
+      {
+        "slug": "distant-hills",
+        "w": 340,
+        "r": "4 / 5",
+        "drop": true
+      },
+      {
+        "slug": "lake-heart",
+        "w": 460,
+        "r": "4 / 3",
+        "drop": false
+      },
+      {
+        "slug": "first-light",
+        "w": 340,
+        "r": "4 / 5",
+        "drop": true
+      },
+      {
+        "slug": "camp-night",
+        "w": 480,
+        "r": "3 / 2",
+        "drop": false
+      }
+    ],
+    "moreText": "在作品选辑里看全部风景照片",
+    "moreFilter": "landscape"
+  },
+  "site": {
+    "brandWord": "LINYAO",
+    "brandCn": "林爻",
+    "brandTagline": "在代码与镜头之间闲逛",
+    "footerAbout": "林爻的个人站：写点小工具，拍点照片，记点笔记。欢迎随便逛逛。",
+    "copyright": "LINYAO · 林爻　保留所有权利",
+    "beian": [
+      {
+        "text": "京ICP备00000000号-1",
+        "href": "https://beian.miit.gov.cn/",
+        "icon": "icp"
+      },
+      {
+        "text": "京公网安备00000000000000号",
+        "href": "https://beian.mps.gov.cn/#/query/webSearch?code=00000000000000",
+        "icon": "police"
+      },
+      {
+        "text": "互联网违法和不良信息举报渠道：report@example.com",
+        "href": "https://cyberpolice.mps.gov.cn/#/",
+        "icon": ""
+      }
+    ],
+    "footerProjects": [
+      {
+        "label": "墨格 Inkgrid",
+        "href": "https://github.com/linyao-example/inkgrid"
+      },
+      {
+        "label": "潮汐 Tidebox",
+        "href": "https://github.com/linyao-example/tidebox"
+      },
+      {
+        "label": "印签 Sigil",
+        "href": "https://github.com/linyao-example/sigil"
+      },
+      {
+        "label": "驿传 Relay",
+        "href": "https://github.com/linyao-example/relay"
+      },
+      {
+        "label": "炉边 Stove",
+        "href": "https://github.com/linyao-example/stove"
+      },
+      {
+        "label": "拾光 Pixmix",
+        "href": "https://github.com/linyao-example/pixmix"
+      },
+      {
+        "label": "行迹相册",
+        "href": "photo.html"
+      }
+    ],
+    "footerElsewhere": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/linyao-example"
+      },
+      {
+        "label": "博客 · blog.example.com",
+        "href": "https://blog.example.com"
+      },
+      {
+        "label": "扫码加好友",
+        "href": "qrcode.html"
+      },
+      {
+        "label": "hello@example.com",
+        "href": "mailto:hello@example.com"
+      }
+    ]
+  },
+  "home": {
+    "hero": {
+      "descriptor": "林爻（Lin Yao）· 在代码与镜头之间闲逛",
+      "title1": "把好奇心，",
+      "title2": "做成小东西",
+      "en": "LIN YAO — **CURIOUS BY DEFAULT** · CODE / VISUAL / PHOTO",
+      "lead": "我是林爻。白天写代码、画界面，傍晚背着相机在街上乱走。这里放着我做过的小工具、读过的书，还有路上按下的快门。",
+      "btn1": {
+        "label": "翻翻作品集",
+        "href": "works.html"
+      },
+      "btn2": {
+        "label": "打声招呼",
+        "href": "contact.html"
+      },
+      "field": {
+        "kicker": "MODE / 状态",
+        "meterLabel": "电量 / ENERGY",
+        "stateStand": "满格",
+        "stateMoving": "正在放电…",
+        "stateLie": "省电模式",
+        "btnStand": "切到省电",
+        "btnLie": "充满电",
+        "hint": "点按钮或画面切换"
+      },
+      "domains": [
+        {
+          "title": "代码",
+          "text": "把想法做成能运行的小工具"
+        },
+        {
+          "title": "视觉",
+          "text": "把界面排得舒服、干净"
+        },
+        {
+          "title": "摄影",
+          "text": "记录街角与路上的光"
+        }
+      ]
+    },
+    "marqueeEnabled": true,
+    "marquee": [
+      {
+        "text": "新项目 **拾光 Pixmix** 已上线",
+        "outline": false
+      },
+      {
+        "text": "欢迎来公众号 **【示例笔记】** 坐坐",
+        "outline": false
+      },
+      {
+        "text": "把好奇心，做成小东西",
+        "outline": true
+      },
+      {
+        "text": "**Code** · **Visual** · **Photo**",
+        "outline": false
+      }
+    ],
+    "aggregateEnabled": false,
+    "aggregate": {
+      "kicker": "聚合",
+      "kickerEn": "INDEX · ONE SCREEN",
+      "title": "序章，\n由此**开启**。",
+      "intro": "这一屏是整站的目录：关于、作品、相册、笔记、技能和联系方式各占一张卡片，点哪张就打开哪页。"
+    },
+    "about": {
+      "kicker": "关于我",
+      "kickerEn": "ABOUT",
+      "title": "白天写程序，\n傍晚**按快门**。",
+      "intro": "你好，我是林爻。喜欢把想法做成能点开的小东西，也喜欢在街上慢慢走、随手拍照。",
+      "portraitTag": "FIG. 01 — LIN YAO",
+      "portraitAlt": "林爻的头像占位图：深蓝底上的几何人像剪影（示例图片）",
+      "portraitCapL": "林爻 / LINYAO",
+      "portraitCapR": "CURIOUS BY DEFAULT",
+      "bodyTitle": "保持好奇，**慢慢打磨**。",
+      "paragraphs": [
+        "本科在示例大学读数字媒体技术，现在在示例市做前端与视觉。上班写页面，下班写点自己的小工具，周末背着相机去没走过的街区转一圈。",
+        "做东西比较看重手感和细节：能用、好看、不打扰人。这个站点就是慢慢攒起来的作品与笔记，想到什么就往上添一点。"
+      ],
+      "facts": [
+        {
+          "k": "名字",
+          "v": "林爻（Lin Yao）"
+        },
+        {
+          "k": "年龄",
+          "v": "24 岁"
+        },
+        {
+          "k": "方向",
+          "v": "前端 · 视觉 · 摄影"
+        },
+        {
+          "k": "坐标",
+          "v": "示例市"
+        },
+        {
+          "k": "邮箱",
+          "v": "[hello@example.com](mailto:hello@example.com)"
+        }
+      ],
+      "linkLabel": "看看完整介绍",
+      "linkHref": "about.html"
+    },
+    "photo": {
+      "kicker": "摄影",
+      "kickerEn": "PHOTOGRAPHY",
+      "title": "快门按下，\n**世界安静**。",
+      "intro": "相册里收了 20 张照片：有山野和城市，也有桌上的小东西。另外整理了一个叫「向北的公路」的专题。",
+      "btn1": {
+        "label": "打开相册",
+        "href": "photo.html"
+      },
+      "btn2": {
+        "label": "查看专题「向北的公路」",
+        "href": "photo.html#journey"
+      }
+    },
+    "work": {
+      "kicker": "精选作品",
+      "kickerEn": "SELECTED WORKS",
+      "title": "最近在做的，\n**几件小东西**。",
+      "intro": "几个自己维护的小项目：笔记整理、稍后读、登录网关和发布分发，另外还有菜谱、图片处理与一本在线相册。源码都放在 GitHub，欢迎点开看看。",
+      "moreLabel": "全部项目",
+      "moreHref": "works.html"
+    },
+    "skills": {
+      "kicker": "技能",
+      "kickerEn": "SKILLS",
+      "title": "四块拼图，\n**各学了一点**。",
+      "intro": "摄影、设计、工程和编程，都是平时会碰的东西。算不上精通，但一直在练。",
+      "moreLabel": "看看技能与工具",
+      "moreHref": "service.html"
+    },
+    "blog": {
+      "kicker": "博客",
+      "kickerEn": "JOURNAL",
+      "title": "想到就写，\n**写完就发**。",
+      "intro": "关于代码、照片、书和歌的随手记录，没有固定更新频率。",
+      "moreLabel": "全部文章",
+      "moreHref": "blog.html"
+    },
+    "follow": {
+      "kicker": "关注我",
+      "kickerEn": "ELSEWHERE",
+      "title": "换个地方，\n**接着聊**。",
+      "lead": "公众号【示例笔记】、GitHub、B 站、微博……平时潜水居多，偶尔冒个泡。",
+      "pills": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/linyao-example",
+          "external": true
+        },
+        {
+          "label": "博客",
+          "href": "blog.html",
+          "external": false
+        },
+        {
+          "label": "Bilibili",
+          "href": "https://www.bilibili.com",
+          "external": true
+        },
+        {
+          "label": "微博",
+          "href": "https://weibo.com",
+          "external": true
+        },
+        {
+          "label": "知乎",
+          "href": "https://zhihu.com",
+          "external": true
+        },
+        {
+          "label": "全部平台 →",
+          "href": "followme.html",
+          "external": false
+        }
+      ],
+      "qrs": [
+        {
+          "img": "assets/images/qr-wechat-placeholder.png",
+          "w": 756,
+          "h": 760,
+          "alt": "微信二维码占位图（示例）",
+          "label": "微信",
+          "small": "WECHAT",
+          "href": "qrcode.html"
+        },
+        {
+          "img": "assets/images/qr-qq-placeholder.png",
+          "w": 860,
+          "h": 860,
+          "alt": "QQ 二维码占位图（示例）",
+          "label": "QQ",
+          "small": "QQ",
+          "href": "qrcode.html"
+        }
+      ],
+      "ghKicker": "GITHUB · @LINYAO",
+      "ghTitle": "代码和笔记，**都放在这里**。",
+      "ghHref": "https://github.com/linyao-example?tab=repositories"
+    },
+    "contact": {
+      "kicker": "联系我",
+      "kickerEn": "CONTACT",
+      "title": "有话想说？\n**写信给我**。",
+      "lead": "合作、交流、约拍，或者只是路过打个招呼，发邮件或留言都行，看到后会回复。",
+      "emails": [
+        "hello@example.com",
+        "linyao@example.com"
+      ],
+      "mini": [
+        {
+          "label": "写留言 / 联系页",
+          "href": "contact.html"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/linyao-example",
+          "external": true
+        },
+        {
+          "label": "微信 / QQ 二维码",
+          "href": "qrcode.html"
+        }
+      ],
+      "panelHead": "INFO / 联系信息",
+      "panelTitle": "通常**在线**，欢迎来信。",
+      "panelFacts": [
+        {
+          "k": "邮箱",
+          "v": "hello@example.comlinyao@example.com"
+        },
+        {
+          "k": "电话",
+          "v": "暂无"
+        },
+        {
+          "k": "地址",
+          "v": "暂无"
+        },
+        {
+          "k": "回复",
+          "v": "看到就会回，慢一点请见谅"
+        }
+      ],
+      "panelBtn": "去留言板写一句"
+    }
+  },
+  "projects": [
+    {
+      "id": "inkgrid",
+      "name": "墨格",
+      "em": "INKGRID",
+      "tag": "NOTES · 本地优先",
+      "cat": "效率工具",
+      "tech": "TypeScript · Electron",
+      "tagline": "把零散笔记整理成双向链接知识库的桌面应用。",
+      "text": "一款本地优先的 Markdown 笔记工具：文件直接保存在自己的文件夹里，不依赖云端账号。支持双向链接、标签、全文搜索与图谱视图，编辑区采用实时预览，可导出为静态站点或 PDF。数据是纯文本，随时可以用 Git 做版本管理。",
+      "specs": [
+        {
+          "k": "类型",
+          "v": "桌面笔记 · 双向链接 · 本地存储"
+        },
+        {
+          "k": "技术",
+          "v": "TypeScript · Electron · SQLite 索引"
+        },
+        {
+          "k": "版本",
+          "v": "v0.9.3"
+        },
+        {
+          "k": "入口",
+          "v": "[github.com/linyao-example/inkgrid](https://github.com/linyao-example/inkgrid)"
+        }
+      ],
+      "linkLabel": "在 GitHub 查看 墨格",
+      "linkHref": "https://github.com/linyao-example/inkgrid",
+      "img": "assets/images/proj-inkgrid.webp",
+      "imgAlt": "墨格 Inkgrid 界面占位图（示例图片）",
+      "imgW": 1440,
+      "imgH": 900,
+      "stage": "ink",
+      "contain": false,
+      "barName": "墨格 Inkgrid",
+      "barText": "Markdown 笔记与知识库",
+      "barRight": "github.com/linyao-example/inkgrid",
+      "home": true
+    },
+    {
+      "id": "tidebox",
+      "name": "潮汐",
+      "em": "TIDEBOX",
+      "tag": "READ LATER · 稍后读",
+      "cat": "自托管工具",
+      "tech": "PHP · SQLite",
+      "tagline": "自托管的稍后读与网页归档服务，保存文章正文和离线快照。",
+      "text": "把看到一半的文章、帖子与链接丢进来，服务端会抓取正文、去掉广告和脚本，保存一份干净的阅读视图与离线快照。支持标签、全文搜索、阅读进度、导出 Markdown，以及通过书签脚本或分享快速收藏。附带网页安装向导与深浅色主题。",
+      "specs": [
+        {
+          "k": "类型",
+          "v": "稍后读 · 网页归档 · 全文搜索"
+        },
+        {
+          "k": "技术",
+          "v": "PHP 8.1+ · SQLite · 无构建步骤"
+        },
+        {
+          "k": "版本",
+          "v": "v1.2.0"
+        },
+        {
+          "k": "入口",
+          "v": "[github.com/linyao-example/tidebox](https://github.com/linyao-example/tidebox)"
+        }
+      ],
+      "linkLabel": "在 GitHub 查看 潮汐",
+      "linkHref": "https://github.com/linyao-example/tidebox",
+      "img": "assets/images/proj-tidebox.webp",
+      "imgAlt": "潮汐 Tidebox 界面占位图（示例图片）",
+      "imgW": 1440,
+      "imgH": 900,
+      "stage": "ice",
+      "contain": false,
+      "barName": "潮汐 Tidebox",
+      "barText": "稍后读与网页归档",
+      "barRight": "github.com/linyao-example/tidebox",
+      "home": true
+    },
+    {
+      "id": "sigil",
+      "name": "印签",
+      "em": "SIGIL",
+      "tag": "SSO · OIDC",
+      "cat": "身份认证",
+      "tech": "Go · OIDC / OAuth 2.0",
+      "tagline": "轻量的单点登录网关，让几个自建服务共用一个账号。",
+      "text": "用 Go 写的小型身份网关：实现授权码流程、OIDC Discovery、JWKS、ID Token 校验、令牌刷新与注销，内置用户管理、分组与按应用的访问控制。单个二进制文件即可运行，配置和数据放在本地 SQLite，适合把家里或团队内部的几个小服务接进同一套登录。",
+      "specs": [
+        {
+          "k": "类型",
+          "v": "单点登录 · OIDC / OAuth 2.0 · 分组授权"
+        },
+        {
+          "k": "技术",
+          "v": "Go 1.22 · SQLite · 单二进制"
+        },
+        {
+          "k": "版本",
+          "v": "v0.8.1"
+        },
+        {
+          "k": "入口",
+          "v": "[github.com/linyao-example/sigil](https://github.com/linyao-example/sigil)"
+        }
+      ],
+      "linkLabel": "在 GitHub 查看 印签",
+      "linkHref": "https://github.com/linyao-example/sigil",
+      "img": "assets/images/proj-sigil.webp",
+      "imgAlt": "印签 Sigil 界面占位图（示例图片）",
+      "imgW": 1440,
+      "imgH": 900,
+      "stage": "sun",
+      "contain": false,
+      "barName": "印签 Sigil",
+      "barText": "轻量单点登录网关",
+      "barRight": "github.com/linyao-example/sigil",
+      "home": true
+    },
+    {
+      "id": "relay",
+      "name": "驿传",
+      "em": "RELAY",
+      "tag": "RELEASE · 分发台",
+      "cat": "基础设施",
+      "tech": "Go · SQLite",
+      "tagline": "把多个项目的发布包和更新说明汇总到一个自托管的分发台。",
+      "text": "自托管的发布物分发服务：同步多个仓库的版本标签、更新日志与附件到本地，记录每个文件的大小和 SHA-256 校验值，支持 ETag 与 304 缓存协商。对外提供版本检查接口、下载镜像、校验文件与一个简洁的更新页，后台可以手动上传安装包并按渠道分类。",
+      "specs": [
+        {
+          "k": "类型",
+          "v": "发布分发 · 下载镜像 · 版本检查 API"
+        },
+        {
+          "k": "技术",
+          "v": "Go 1.22 · SQLite · 无外部依赖"
+        },
+        {
+          "k": "版本",
+          "v": "v1.0.4"
+        },
+        {
+          "k": "入口",
+          "v": "[github.com/linyao-example/relay](https://github.com/linyao-example/relay)"
+        }
+      ],
+      "linkLabel": "在 GitHub 查看 驿传",
+      "linkHref": "https://github.com/linyao-example/relay",
+      "img": "assets/images/proj-relay.webp",
+      "imgAlt": "驿传 Relay 界面占位图（示例图片）",
+      "imgW": 1440,
+      "imgH": 900,
+      "stage": "violet",
+      "contain": false,
+      "barName": "驿传 Relay",
+      "barText": "发布物分发与更新页",
+      "barRight": "github.com/linyao-example/relay",
+      "home": true
+    },
+    {
+      "id": "stove",
+      "name": "炉边",
+      "em": "STOVE",
+      "tag": "RECIPES · PWA",
+      "cat": "生活工具",
+      "tech": "JavaScript · PWA",
+      "tagline": "离线可用的家庭菜谱与每周采购清单。",
+      "text": "一个可以安装到桌面和手机主屏的小应用：记录家常菜的做法、份量与步骤，按人数自动换算用料，把一周想做的菜一键汇总成采购清单。支持离线使用、自定义分类和导入导出 JSON，所有数据只存在浏览器本地。",
+      "specs": [
+        {
+          "k": "类型",
+          "v": "菜谱记录 · 采购清单 · 离线应用"
+        },
+        {
+          "k": "技术",
+          "v": "原生 JavaScript · IndexedDB · Service Worker"
+        },
+        {
+          "k": "许可",
+          "v": "MIT · v1.1.0"
+        },
+        {
+          "k": "入口",
+          "v": "[github.com/linyao-example/stove](https://github.com/linyao-example/stove)"
+        }
+      ],
+      "linkLabel": "在 GitHub 查看 炉边",
+      "linkHref": "https://github.com/linyao-example/stove",
+      "img": "assets/images/proj-stove.webp",
+      "imgAlt": "炉边 Stove 界面占位图（示例图片）",
+      "imgW": 1600,
+      "imgH": 900,
+      "stage": "coral",
+      "contain": true,
+      "barName": "炉边 Stove",
+      "barText": "菜谱与采购清单",
+      "barRight": "github.com/linyao-example/stove",
+      "home": false
+    },
+    {
+      "id": "pixmix",
+      "name": "拾光",
+      "em": "PIXMIX",
+      "tag": "IMAGE · 浏览器工具",
+      "cat": "开放工具",
+      "tech": "WebAssembly · Canvas",
+      "tagline": "在浏览器里批量压缩、裁剪和转换图片的小工具。",
+      "text": "完全在浏览器本地运行的图片处理工具：批量压缩、调整尺寸、裁剪、旋转与格式转换（JPEG / PNG / WebP / AVIF），图片不会上传到任何服务器。支持拖拽文件夹、预设尺寸、质量滑块和批量改名，适合发文章或做网页前把图片处理到合适大小。",
+      "specs": [
+        {
+          "k": "类型",
+          "v": "图片压缩 · 格式转换 · 本地处理"
+        },
+        {
+          "k": "技术",
+          "v": "WebAssembly · Canvas · File API"
+        },
+        {
+          "k": "许可",
+          "v": "MIT · v2.0.2"
+        },
+        {
+          "k": "入口",
+          "v": "[github.com/linyao-example/pixmix](https://github.com/linyao-example/pixmix)"
+        }
+      ],
+      "linkLabel": "在 GitHub 查看 拾光",
+      "linkHref": "https://github.com/linyao-example/pixmix",
+      "img": "assets/images/proj-pixmix.png",
+      "imgAlt": "拾光 Pixmix 界面占位图（示例图片）",
+      "imgW": 1080,
+      "imgH": 1080,
+      "stage": "ice",
+      "contain": true,
+      "barName": "拾光 Pixmix",
+      "barText": "浏览器图片处理工具",
+      "barRight": "github.com/linyao-example/pixmix",
+      "home": false
+    },
+    {
+      "id": "tracebook",
+      "name": "行迹相册",
+      "em": "TRACEBOOK",
+      "tag": "GALLERY · 站内页面",
+      "cat": "摄影",
+      "tech": "站内页面 · 二十张照片",
+      "tagline": "站内在线相册，收录 20 张照片。",
+      "text": "这个站点的摄影页：按山野、建筑、城市与日常四类整理的照片，每张都有拍摄说明、地点与参数；另外还有一个叫「向北的公路」的远行专题。点开任意一张可以放大细看。",
+      "specs": [
+        {
+          "k": "类型",
+          "v": "在线相册 · 照片故事"
+        },
+        {
+          "k": "内容",
+          "v": "20 张 · 4 个主题 · 1 个专题"
+        },
+        {
+          "k": "入口",
+          "v": "[打开相册](photo.html)"
+        }
+      ],
+      "linkLabel": "打开相册",
+      "linkHref": "photo.html",
+      "img": "assets/images/proj-tracebook.png",
+      "imgAlt": "行迹相册页面占位图（示例图片）",
+      "imgW": 1080,
+      "imgH": 1265,
+      "stage": "ice",
+      "contain": false,
+      "barName": "行迹 Tracebook",
+      "barText": "站内摄影相册",
+      "barRight": "photo.html",
+      "home": false
+    }
+  ],
+  "projectsPage": {
+    "metaLeft": "LINYAO / WORKS",
+    "metaRight": "SELECTED · 01 — 07",
+    "kicker": "项目",
+    "kickerEn": "WORKS",
+    "title": "做出来的，\n都**摆在这**。",
+    "intro": "六个开源小项目，再加一本在线相册。每个项目都写了说明和入口，点进去就能看到。",
+    "ghKicker": "GITHUB · @LINYAO",
+    "ghTitle": "其他折腾，**都在仓库里**。",
+    "ghHref": "https://github.com/linyao-example?tab=repositories"
+  },
+  "skills": [
+    {
+      "key": "PHOTOGRAPHY",
+      "name": "摄影",
+      "en": "STREET · NATURAL LIGHT",
+      "level": 78,
+      "tone": "cyan",
+      "note": "随身带一台相机，主要拍街头与山野。",
+      "cardText": "习惯用自然光，出门常带 35mm 定焦；拍 RAW，回家只做基础的曝光与白平衡调整。",
+      "tools": [
+        {
+          "name": "Capture One",
+          "level": 76
+        },
+        {
+          "name": "Photoshop",
+          "level": 68
+        }
+      ]
+    },
+    {
+      "key": "DESIGN",
+      "name": "设计",
+      "en": "FIGMA · TYPOGRAPHY",
+      "level": 82,
+      "tone": "violet",
+      "note": "偏界面与排版，喜欢留白多一点。",
+      "cardText": "做界面时先在纸上画线框，再用 Figma 和 Photoshop 出稿；排版常用 InDesign，比较在意字号、行距和对齐。",
+      "tools": [
+        {
+          "name": "Figma",
+          "level": 85
+        },
+        {
+          "name": "Photoshop",
+          "level": 78
+        },
+        {
+          "name": "InDesign",
+          "level": 70
+        }
+      ]
+    },
+    {
+      "key": "ENGINEERING",
+      "name": "技术",
+      "en": "FRONTEND · DEPLOY",
+      "level": 74,
+      "tone": "sun",
+      "note": "数字媒体技术专业，喜欢动手搭建和折腾服务器。",
+      "cardText": "学过数字媒体技术，做过静态站、博客与小型后台；也喜欢拆装硬件，自己配置服务器和反向代理。",
+      "tools": [
+        {
+          "name": "前端",
+          "level": 78
+        },
+        {
+          "name": "运维",
+          "level": 64
+        }
+      ]
+    },
+    {
+      "key": "CODE",
+      "name": "编程",
+      "en": "JAVASCRIPT · PHP · PYTHON",
+      "level": 80,
+      "tone": "coral",
+      "note": "平时写 JavaScript、PHP 和一点 Python。",
+      "cardText": "主要写 JavaScript 与 PHP，偶尔用 Python 处理图片和数据；做过几个开源小工具，也在补算法基础。",
+      "tools": [
+        {
+          "name": "JavaScript",
+          "level": 80
+        },
+        {
+          "name": "PHP",
+          "level": 72
+        },
+        {
+          "name": "Python",
+          "level": 64
+        },
+        {
+          "name": "CSS",
+          "level": 70
+        }
+      ]
+    }
+  ],
+  "servicePage": {
+    "metaLeft": "LINYAO / SKILLS",
+    "metaRight": "PHOTOGRAPHY · DESIGN · ENGINEERING · CODE",
+    "kicker": "技能",
+    "kickerEn": "SKILLS",
+    "title": "边做边学，\n**慢慢攒经验**。",
+    "intro": "摄影、设计、工程与编程，都是日常会用到的手艺。下面的百分比只是给自己的参考，不是考试分数。",
+    "ghKicker": "GITHUB · @LINYAO",
+    "ghTitle": "学到的东西，**都做成了作品**。",
+    "ghHref": "https://github.com/linyao-example?tab=repositories"
+  },
+  "stats": [
+    {
+      "value": 7,
+      "pad": 2,
+      "suffix": "+",
+      "label": "开源项目",
+      "en": "OPEN PROJECTS",
+      "tone": ""
+    },
+    {
+      "value": 30,
+      "pad": 2,
+      "suffix": "+",
+      "label": "界面稿",
+      "en": "UI SKETCHES",
+      "tone": "cyan"
+    },
+    {
+      "value": 20,
+      "pad": 2,
+      "suffix": "+",
+      "label": "相册照片",
+      "en": "PHOTOGRAPHS",
+      "tone": "sun"
+    }
+  ],
+  "social": [
+    {
+      "name": "新浪微博",
+      "en": "WEIBO",
+      "href": "https://weibo.com",
+      "external": true
+    },
+    {
+      "name": "微信",
+      "en": "WECHAT · 扫码",
+      "href": "qrcode.html",
+      "external": false
+    },
+    {
+      "name": "QQ",
+      "en": "QQ · 扫码",
+      "href": "qrcode.html",
+      "external": false
+    },
+    {
+      "name": "抖音",
+      "en": "DOUYIN / TIKTOK",
+      "href": "https://www.tiktok.com",
+      "external": true
+    },
+    {
+      "name": "知乎",
+      "en": "ZHIHU",
+      "href": "https://zhihu.com",
+      "external": true
+    },
+    {
+      "name": "哔哩哔哩",
+      "en": "BILIBILI",
+      "href": "https://www.bilibili.com",
+      "external": true
+    },
+    {
+      "name": "Gitee",
+      "en": "GITEE",
+      "href": "https://gitee.com",
+      "external": true
+    },
+    {
+      "name": "Twitter",
+      "en": "TWITTER / X",
+      "href": "https://twitter.com",
+      "external": true
+    },
+    {
+      "name": "GitHub",
+      "en": "@LINYAO",
+      "href": "https://github.com/linyao-example",
+      "external": true
+    },
+    {
+      "name": "Facebook",
+      "en": "FACEBOOK",
+      "href": "https://facebook.com",
+      "external": true
+    },
+    {
+      "name": "LinkedIn",
+      "en": "LINKEDIN",
+      "href": "https://linkedin.com",
+      "external": true
+    },
+    {
+      "name": "Instagram",
+      "en": "INSTAGRAM",
+      "href": "https://instagram.com",
+      "external": true
+    },
+    {
+      "name": "YouTube",
+      "en": "YOUTUBE",
+      "href": "https://youtube.com",
+      "external": true
+    },
+    {
+      "name": "Twitch",
+      "en": "TWITCH",
+      "href": "https://twitch.tv",
+      "external": true
+    }
+  ],
+  "followPage": {
+    "metaLeft": "LINYAO / FOLLOW",
+    "metaRight": "14 PLATFORMS · 公众号【示例笔记】",
+    "kicker": "关注我",
+    "kickerEn": "FOLLOW",
+    "title": "这些地方，\n**都能找我**。",
+    "intro": "平台不少，常驻的就那几个。写信可以发到 hello@example.com；日常碎碎念主要在公众号【示例笔记】。",
+    "aboutTitle": "关于这个站，\n还有 **我**。",
+    "aboutParas": [
+      "你好，我是林爻，24 岁，白天写代码，晚上看闲书，周末带着相机出门。对新鲜的东西总是手痒，想自己动手试一试。",
+      "这里记录做过的项目、拍下的照片，还有读书和听歌时冒出来的念头。更新随缘，但每篇都是认真写的。",
+      "如果这里有哪篇让你觉得有意思，欢迎从下面任意入口找到我，或者直接 [写封邮件](mailto:hello@example.com)。"
+    ],
+    "headTitle": "常驻的平台",
+    "headMeta": "14 PLATFORMS / 点击前往",
+    "moreLabel": "扫码加微信或 QQ",
+    "moreHref": "qrcode.html",
+    "ghKicker": "GITHUB · @LINYAO",
+    "ghTitle": "更新最勤的地方，**其实是这里**。",
+    "ghHref": "https://github.com/linyao-example?tab=repositories"
+  },
+  "aboutPage": {
+    "metaLeft": "LINYAO / ABOUT",
+    "metaRight": "LIN YAO · 24 · DESIGN → CODE & PHOTO",
+    "kicker": "关于我",
+    "kickerEn": "ABOUT",
+    "title": "你好，\n我是 **林爻**。",
+    "intro": "在代码与镜头之间闲逛的人。喜欢做小工具，也喜欢记录路上的细节。",
+    "img": "assets/images/me2.png",
+    "imgAlt": "林爻的头像占位图：深蓝底上的几何人像剪影（示例图片）",
+    "stageCapL": "LINYAO / 林爻",
+    "stageCapR": "FIG. 02 — FULL",
+    "name": "林爻",
+    "nameEn": "LINYAO",
+    "role": "CURIOUS BY DEFAULT · 24 岁 · 数字媒体技术",
+    "texts": [
+      "你好，我是林爻（Lin Yao），24 岁。白天写前端和界面，业余做点开源小工具，周末通常背着相机在街上晃。",
+      "本科读的是**数字媒体技术**，课程里接触了设计、摄影和编程，后来就都留了下来。算不上哪一门的专家，但每一样都愿意一直练下去。",
+      "很喜欢王维的一句诗：「**行到水穷处，坐看云起时**」。做东西和拍照大概也是这样，走到哪算哪，顺便看看风景。"
+    ],
+    "facts": [
+      {
+        "k": "名字",
+        "v": "林爻（Lin Yao）"
+      },
+      {
+        "k": "年龄",
+        "v": "24 岁"
+      },
+      {
+        "k": "学历",
+        "v": "本科 · 数字媒体技术"
+      },
+      {
+        "k": "现居",
+        "v": "示例市"
+      },
+      {
+        "k": "邮箱",
+        "v": "[hello@example.com](mailto:hello@example.com)　/　[linyao@example.com](mailto:linyao@example.com)"
+      },
+      {
+        "k": "博客",
+        "v": "[blog.example.com](https://blog.example.com)"
+      }
+    ],
+    "timeline": [
+      {
+        "title": "经历",
+        "en": "EXPERIENCE",
+        "rows": [
+          {
+            "date": "2023 — 2024",
+            "title": "Studio Intern",
+            "place": "示例工作室"
+          },
+          {
+            "date": "2024 — 至今",
+            "title": "Frontend & Visual",
+            "place": "示例公司"
+          }
+        ]
+      },
+      {
+        "title": "学习",
+        "en": "EDUCATION",
+        "rows": [
+          {
+            "date": "2017 — 2020",
+            "title": "High School",
+            "place": "示例中学"
+          },
+          {
+            "date": "2020 — 2024",
+            "title": "University",
+            "place": "示例大学"
+          }
+        ]
+      }
+    ],
+    "quoteText": "行到水穷处，坐看云起时。",
+    "quoteCite": "—— 王维《终南别业》",
+    "mini": [
+      {
+        "small": "PHOTO",
+        "strong": "摄影",
+        "text": "二十张照片与一次远行",
+        "href": "photo.html"
+      },
+      {
+        "small": "WORKS",
+        "strong": "项目",
+        "text": "七个亲自动手的小项目",
+        "href": "works.html"
+      },
+      {
+        "small": "SKILLS",
+        "strong": "技能",
+        "text": "四门手艺与常用工具",
+        "href": "service.html"
+      },
+      {
+        "small": "FOLLOW",
+        "strong": "关注",
+        "text": "十四个平台入口",
+        "href": "followme.html"
+      },
+      {
+        "small": "CONTACT",
+        "strong": "联系",
+        "text": "写邮件或在线留言",
+        "href": "contact.html"
+      }
+    ]
+  },
+  "contactPage": {
+    "lead": "合作、交流、约拍，或者只是路过打个招呼，发邮件或留言都行，看到后会回复。",
+    "facts": [
+      {
+        "k": "联系电话 / PHONE",
+        "v": "暂无"
+      },
+      {
+        "k": "联系地址 / BASE",
+        "v": "暂无"
+      },
+      {
+        "k": "微信 / 二维码",
+        "v": "[扫码加好友 →](qrcode.html)"
+      },
+      {
+        "k": "代码 / GITHUB",
+        "v": "[github.com/linyao-example](https://github.com/linyao-example)"
+      }
+    ],
+    "mini": [
+      {
+        "label": "发一封邮件",
+        "href": "mailto:hello@example.com"
+      },
+      {
+        "label": "去别的平台看看",
+        "href": "followme.html"
+      },
+      {
+        "label": "扫码加微信或 QQ",
+        "href": "qrcode.html"
+      }
+    ],
+    "formHead": "MESSAGE / 留言板",
+    "formTitle": "写句话**给我**。",
+    "formNote": "带 * 的为必填。提交后通过站点邮件寄到 hello@example.com。",
+    "formSubmit": "寄出去",
+    "mailTo": "hello@example.com"
+  },
+  "qrcodePage": {
+    "metaLeft": "LINYAO / QR CODE",
+    "metaRight": "WECHAT & QQ · SCAN TO ADD",
+    "kicker": "二维码",
+    "kickerEn": "QR CODE",
+    "title": "想加好友？\n**扫这里**。",
+    "intro": "这里是微信与 QQ 的示例二维码占位图（不可扫描），只用来展示版式。正式上线时，在后台换成自己的二维码就行。",
+    "cards": [
+      {
+        "key": "WECHAT",
+        "label": "微信",
+        "img": "assets/images/qr-wechat-placeholder.png",
+        "w": 756,
+        "h": 760,
+        "imgAlt": "微信二维码占位图（示例，不可扫描）",
+        "title": "微信",
+        "text": "扫一扫加微信",
+        "tone": ""
+      },
+      {
+        "key": "QQ",
+        "label": "QQ",
+        "img": "assets/images/qr-qq-placeholder.png",
+        "w": 860,
+        "h": 860,
+        "imgAlt": "QQ 二维码占位图（示例，不可扫描）",
+        "title": "QQ",
+        "text": "扫一扫加 QQ",
+        "tone": "cyan"
+      }
+    ],
+    "note": "不常看手机的话，写邮件会快一些：[hello@example.com](mailto:hello@example.com)。也可以去 [关注页](followme.html) 看看别的平台。"
+  },
+  "photoPage": {
+    "kicker": "林爻（Lin Yao）",
+    "kickerEn": "· TRAVEL PHOTOGRAPHY",
+    "eyebrow": "LIN YAO — **FRAMES ON THE ROAD** · 山野 / 建筑 / 城市 / 日常",
+    "title1": "快门按下，",
+    "title2": "**世界安静**。",
+    "lead": "把路上遇见的画面留在这里：远处的山、拐角的楼、傍晚的街，还有一些没人注意的小东西。大多是自然光，随手按下。",
+    "btn1": {
+      "label": "浏览作品",
+      "href": "#works"
+    },
+    "btn2": {
+      "label": "看看专题",
+      "href": "#journey"
+    },
+    "marks": [
+      {
+        "title": "山野",
+        "text": "层叠的山脊、湖面与云。"
+      },
+      {
+        "title": "建筑",
+        "text": "老墙、拱门、桥与玻璃幕墙。"
+      },
+      {
+        "title": "日常",
+        "text": "咖啡、水果、背包和擦肩而过的人。"
+      }
+    ],
+    "downLabel": "继续向下",
+    "worksMetaLeft": "LINYAO / TRAVEL",
+    "worksKicker": "作品",
+    "worksKickerEn": "WORKS",
+    "worksTitle": "边走边看，\n边看**边拍**。",
+    "worksIntro": "二十张照片，来自几段长短不同的旅程。可以按主题筛选，也可以点开任意一张，看看当时的光线和参数。",
+    "aboutMetaLeft": "LINYAO / ABOUT",
+    "aboutMetaRight": "CODE · VISUAL · PHOTOGRAPHY",
+    "aboutKicker": "关于摄影",
+    "aboutKickerEn": "ABOUT",
+    "aboutTitle": "拍照这件事，\n**顺手就好**。",
+    "aboutIntro": "林爻，写代码也拍照片。不追求器材和参数，更喜欢把眼前的画面记下来。",
+    "aboutTexts": [
+      "我是林爻，业余拍照很多年。对我来说，摄影是把日常里容易被忽略的片刻留住的习惯：雨后的路面、玻璃上的倒影、傍晚亮起的第一盏灯。",
+      "相册里的照片来自几次旅行和无数个普通周末。没有棚拍，也很少用复杂的光线，多数时候只是刚好路过，觉得好看就按下了快门。",
+      "器材很简单，常用 28mm 与 50mm 两个焦段，RAW 拍摄，后期只做基本的曝光和白平衡调整。拍得不算多，但每一张都记得当时为什么停下来。"
+    ],
+    "aboutFacts": [
+      {
+        "b": "20",
+        "span": "张精选照片"
+      },
+      {
+        "b": "04",
+        "span": "个拍摄主题"
+      },
+      {
+        "b": "01",
+        "span": "次远行专题"
+      }
+    ],
+    "likeCards": [
+      {
+        "cat": "landscape",
+        "en": "LANDSCAPE",
+        "text": "山、湖、云和海。站在那儿等一会儿，光就变了。"
+      },
+      {
+        "cat": "architecture",
+        "en": "ARCHITECTURE",
+        "text": "老墙、拱门、桥和幕墙。建筑把时间砌进了砖石里。"
+      },
+      {
+        "cat": "city",
+        "en": "CITY",
+        "text": "天际线、河和桥。天黑下来以后，窗户里的灯最好看。"
+      },
+      {
+        "cat": "daily",
+        "en": "DAILY",
+        "text": "一杯咖啡、几颗水果、路边的椅子。小事最耐看。"
+      }
+    ],
+    "quoteText": "“慢慢走，才看得见路边的东西。”",
+    "quoteBy": "写在行迹相册之前",
+    "quoteSign": "LINYAO",
+    "backBtn": "去看看作品",
+    "backBtnHref": "#works",
+    "backLink": "或者，先看专题「向北的公路」",
+    "backLinkHref": "#journey"
+  },
+  "layout": {
+    "home": {
+      "order": [
+        "hero",
+        "marquee",
+        "about",
+        "work",
+        "photo",
+        "skills",
+        "blog",
+        "stats",
+        "follow",
+        "contact"
+      ],
+      "hidden": []
+    },
+    "photo": {
+      "order": [
+        "phero",
+        "works",
+        "journey",
+        "about"
+      ],
+      "hidden": []
+    },
+    "works": {
+      "order": [
+        "hero",
+        "list",
+        "more"
+      ],
+      "hidden": []
+    },
+    "service": {
+      "order": [
+        "hero",
+        "skills",
+        "github"
+      ],
+      "hidden": []
+    },
+    "about": {
+      "order": [
+        "hero",
+        "profile",
+        "timeline",
+        "quote",
+        "links"
+      ],
+      "hidden": []
+    },
+    "follow": {
+      "order": [
+        "hero",
+        "about",
+        "github"
+      ],
+      "hidden": []
+    },
+    "contact": {
+      "order": [
+        "stage",
+        "footer"
+      ],
+      "hidden": []
+    },
+    "qrcode": {
+      "order": [
+        "hero",
+        "cards"
+      ],
+      "hidden": []
+    },
+    "blog": {
+      "order": [
+        "hero",
+        "list"
+      ],
+      "hidden": []
+    },
+    "article": {
+      "order": [
+        "article",
+        "related"
+      ],
+      "hidden": []
+    }
+  },
+  "nav": {
+    "order": [
+      "home",
+      "blog",
+      "works",
+      "photo",
+      "service",
+      "about",
+      "follow"
+    ]
+  }
+}

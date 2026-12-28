@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LINYAO · 林爻 — 在代码与镜头之间闲逛</title>
+  <meta name="description" content="林爻（Lin Yao）的个人网站：写代码、画界面、拍照片。这里放着小工具、摄影相册、随笔与联系方式。">
+  <meta name="theme-color" content="#F3F4F8">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/SmileySans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/grotesk-500.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+
+<svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+  <symbol id="ico-mark" viewBox="0 0 64 64">
+    <rect width="64" height="64" fill="currentColor"/>
+    <path d="M17 17l15 18 15-18M32 35v15" fill="none" stroke="#F3F4F8" stroke-width="6" stroke-linecap="square"/>
+    <rect x="46" y="12" width="7" height="7" fill="#FFD447"/>
+  </symbol>
+  <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="ico-arrow-ne" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="ico-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+  <symbol id="ico-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="ico-copy" viewBox="0 0 24 24">
+    <rect x="8" y="8" width="12" height="12" rx="1"/>
+    <path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>
+  </symbol>
+  <symbol id="ico-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="ico-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header" id="site-header">
+  <div class="container header__inner">
+    <a class="brand" href="index.html" aria-label="LINYAO 林爻，回到首页">
+      <svg class="brand__mark" aria-hidden="true"><use href="#ico-mark"></use></svg>
+      <span class="brand__word" data-bind="site.brandWord">LINYAO</span>
+      <span class="brand__cn"><span data-bind="site.brandCn">林爻</span> · <span data-bind="site.brandTagline">在代码与镜头之间闲逛</span></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html" data-nav="home" aria-current="page">首页</a>
+      <a href="blog.html" data-nav="blog">博客</a>
+      <a href="works.html" data-nav="works">项目</a>
+      <a href="photo.html" data-nav="photo">摄影</a>
+      <a href="service.html" data-nav="service">技能</a>
+      <a href="about.html" data-nav="about">关于</a>
+      <a href="followme.html" data-nav="follow">关注</a>
+    </nav>
+    <a class="header__cta" href="contact.html">联系我</a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="打开菜单">
+      <svg class="menu-toggle__open" aria-hidden="true"><use href="#ico-menu"></use></svg>
+      <svg class="menu-toggle__close" aria-hidden="true"><use href="#ico-close"></use></svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <nav class="mobile-menu__nav" aria-label="移动端导航">
+    <a href="index.html" data-nav="home" aria-current="page"><span>首页</span><small>HOME</small></a>
+    <a href="blog.html" data-nav="blog"><span>博客</span><small>JOURNAL</small></a>
+    <a href="works.html" data-nav="works"><span>项目</span><small>PROJECTS</small></a>
+    <a href="photo.html" data-nav="photo"><span>摄影</span><small>PHOTO</small></a>
+    <a href="service.html" data-nav="service"><span>技能</span><small>SKILLS</small></a>
+    <a href="about.html" data-nav="about"><span>关于</span><small>ABOUT</small></a>
+    <a href="followme.html" data-nav="follow"><span>关注</span><small>FOLLOW</small></a>
+    <a href="contact.html"><span>联系</span><small>CONTACT · <em data-bind="home.contact.emails.0">hello@example.com</em></small></a>
+  </nav>
+  <p class="mobile-menu__foot"><span data-bind="site.brandWord">LINYAO</span> <span data-bind="site.brandCn">林爻</span> · <span data-bind="site.brandTagline">在代码与镜头之间闲逛</span></p>
+</div>
+
+<main id="main">
+
+  <!-- ======================= 聚合模式（v2.9.0；后台「首页 → 聚合模式」开关） ======================= -->
+  <!-- 不是 data-block，不参与「布局与导航」的排序 / 隐藏；默认 hidden，开启后替代下面各长滚动板块（页脚保留） -->
+  <section class="agg" id="aggregate" aria-labelledby="agg-title" hidden>
+    <div class="container">
+      <header class="agg__head">
+        <div class="agg__head-main">
+          <p class="kicker"><i aria-hidden="true"></i><span data-bind="home.aggregate.kicker">聚合</span> <em data-bind="home.aggregate.kickerEn">INDEX · ONE SCREEN</em></p>
+          <h1 class="agg__title" id="agg-title" data-bind="home.aggregate.title" data-rich="mark">序章，<br>由此<mark>开启</mark>。</h1>
+        </div>
+        <p class="agg__intro" data-bind="home.aggregate.intro">这一屏是整站的目录：关于、作品、相册、笔记、技能和联系方式各占一张卡片，点哪张就打开哪页。</p>
+      </header>
+      <div class="agg__grid" data-render="aggregate">
+        <noscript><p class="noscript">聚合卡片需要启用 JavaScript 才能显示，也可以直接使用页头导航浏览各页面。</p></noscript>
+      </div>
+      <p class="agg__hint"><i aria-hidden="true"></i><span>点任意一张卡片，进入对应页面</span><em>SELECT A CARD TO ENTER</em></p>
+    </div>
+  </section>
+
+  <!-- ======================= 首屏 ======================= -->
+  <section class="hero" id="top" data-block="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="hero__descriptor"><i aria-hidden="true"></i><span data-bind="home.hero.descriptor">林爻（Lin Yao）· 在代码与镜头之间闲逛</span></p>
+
+        <h1 class="hero__title" id="hero-title" aria-label="把好奇心，做成小东西。">
+          <span class="line" aria-hidden="true"><span style="--i:0" data-bind="home.hero.title1">把好奇心，</span></span>
+          <span class="line" aria-hidden="true"><span style="--i:1"><span data-bind="home.hero.title2">做成小东西</span><span class="dot">。</span></span></span>
+        </h1>
+
+        <p class="hero__en" data-bind="home.hero.en" data-rich="b">LIN YAO — <mark>CURIOUS BY DEFAULT</mark> · CODE / VISUAL / PHOTO</p>
+
+        <p class="hero__lead" data-bind="home.hero.lead">我是林爻。白天写代码、画界面，傍晚背着相机在街上乱走。这里放着我做过的小工具、读过的书，还有路上按下的快门。</p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="works.html" data-bind-href="home.hero.btn1.href" data-bind="home.hero.btn1.label">翻翻作品集</a>
+          <a class="btn btn--ghost" href="contact.html" data-bind-href="home.hero.btn2.href" data-bind="home.hero.btn2.label">打声招呼</a>
+        </div>
+      </div>
+
+      <div class="hero__field">
+        <div class="field" id="lie-field">
+          <canvas id="lie-canvas" class="field__canvas" role="img" aria-label="由方形点阵组成的「电」字。点击「切到省电」或画面，点阵会滑落到面板底部摊成一小堆；点击「充满电」，它们会回到原来的字形。"></canvas>
+
+          <div class="field__top" aria-hidden="true">
+            <span class="field__label" data-bind="home.hero.field.kicker">MODE / 状态</span>
+            <span class="field__state" id="lie-state" data-bind="home.hero.field.stateStand">满格</span>
+          </div>
+
+          <div class="field__readout" aria-hidden="true">
+            <span class="field__meter-label" data-bind="home.hero.field.meterLabel">电量 / ENERGY</span>
+            <span class="field__value"><span id="lie-value">12</span><small>%</small></span>
+            <span class="field__meter"><i id="lie-meter"></i></span>
+          </div>
+
+          <div class="field__controls">
+            <button class="field__btn" id="lie-btn" type="button" aria-pressed="false" data-bind="home.hero.field.btnStand">切到省电</button>
+            <span class="field__hint" data-bind="home.hero.field.hint">点按钮或画面切换</span>
+          </div>
+
+          <noscript><span class="field__fallback" aria-hidden="true">电</span></noscript>
+        </div>
+      </div>
+    </div>
+
+    <div class="container hero__foot">
+      <ul class="hero__domains" aria-label="我在做的三件事" data-render="domains" data-path="home.hero.domains">
+        <!-- JS 渲染 -->
+      </ul>
+      <a class="hero__scroll" href="#about">
+        <span>继续向下</span>
+        <svg aria-hidden="true"><use href="#ico-arrow-down"></use></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ======================= 滚动字带 ======================= -->
+  <div class="marquee" aria-label="最新动态" data-block="marquee">
+    <div class="marquee__track" aria-hidden="true" data-render="marquee" data-path="home.marquee">
+      <!-- JS 渲染 -->
+    </div>
+  </div>
+
+  <!-- ======================= 01 关于我 ======================= -->
+  <section class="section" id="about" data-block="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="section__head reveal">
+        <div>
+          <p class="kicker"><i aria-hidden="true"></i><span data-bind="home.about.kicker">关于我</span> <em data-bind="home.about.kickerEn">ABOUT</em></p>
+          <h2 class="display" id="about-title" data-bind="home.about.title" data-rich="mark">白天写程序，<br>傍晚<mark>按快门</mark>。</h2>
+        </div>
+        <p class="section__intro" data-bind="home.about.intro">你好，我是林爻。喜欢把想法做成能点开的小东西，也喜欢在街上慢慢走、随手拍照。</p>
+      </div>
+
+      <div class="about-teaser">
+        <figure class="portrait reveal">
+          <span class="portrait__tag" data-bind="home.about.portraitTag">FIG. 01 — LIN YAO</span>
+          <img src="assets/images/me.png" width="2048" height="2048" alt="林爻的头像占位图：深蓝底上的几何人像剪影（示例图片）" loading="lazy" data-bind-alt="home.about.portraitAlt">
+          <figcaption class="portrait__cap"><span data-bind="home.about.portraitCapL">林爻 / LINYAO</span><span data-bind="home.about.portraitCapR">CURIOUS BY DEFAULT</span></figcaption>
+        </figure>
+
+        <div class="about-teaser__body reveal" style="--delay:.1s">
+          <h3 class="about-teaser__title" data-bind="home.about.bodyTitle" data-rich="mark">保持好奇，<mark>慢慢打磨</mark>。</h3>
+          <div data-render="paras" data-path="home.about.paragraphs" data-pclass="about-teaser__text">
+            <p class="about-teaser__text">本科在示例大学读数字媒体技术，现在在示例市做前端与视觉。上班写页面，下班写点自己的小工具，周末背着相机去没走过的街区转一圈。</p>
+            <p class="about-teaser__text">做东西比较看重手感和细节：能用、好看、不打扰人。这个站点就是慢慢攒起来的作品与笔记，想到什么就往上添一点。</p>
+          </div>
+
+          <dl class="facts" data-render="facts" data-path="home.about.facts">
+            <!-- JS 渲染 -->
+          </dl>
+
+          <a class="text-link" href="about.html" data-bind-href="home.about.linkHref"><span data-bind="home.about.linkLabel">看看完整介绍</span> <i aria-hidden="true">→</i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 02 精选项目（首页最多展示 4 个标记为「首页」的项目） ======================= -->
+  <section class="section section--tight" id="work" data-block="work" aria-labelledby="work-title">
+    <div class="container">
+      <div class="section__head reveal">
+        <div>
+          <p class="kicker"><i aria-hidden="true"></i><span data-bind="home.work.kicker">精选作品</span> <em data-bind="home.work.kickerEn">SELECTED WORKS</em></p>
+          <h2 class="display" id="work-title" data-bind="home.work.title" data-rich="mark">最近在做的，<br><mark>几件小东西</mark>。</h2>
+        </div>
+        <p class="section__intro" data-bind="home.work.intro">几个自己维护的小项目：笔记整理、稍后读、登录网关和发布分发，另外还有菜谱、图片处理与一本在线相册。源码都放在 GitHub，欢迎点开看看。</p>
+      </div>
+
+      <div id="projectsHome" data-render="projects" data-path="projects" data-variant="home" data-level="h3">
+        <noscript><p class="noscript">项目列表需要启用 JavaScript 才能显示。也可以直接访问 <a href="works.html">项目页</a>。</p></noscript>
+      </div>
+
+      <div class="section__more reveal">
+        <a class="text-link" href="works.html" data-bind-href="home.work.moreHref"><span data-bind="home.work.moreLabel">全部项目</span> <i aria-hidden="true">→</i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 摄影（相册区） ======================= -->
+  <section class="section section--paper2" id="photo" data-block="photo" aria-labelledby="photo-title">
+    <div class="container">
+      <div class="section__head reveal">
+        <div>
+          <p class="kicker"><i aria-hidden="true"></i><span data-bind="home.photo.kicker">摄影</span> <em data-bind="home.photo.kickerEn">PHOTOGRAPHY</em></p>
+          <h2 class="display" id="photo-title" data-bind="home.photo.title" data-rich="mark">快门按下，<br><mark>世界安静</mark>。</h2>
+        </div>
+        <p class="section__intro" data-bind="home.photo.intro">相册里收了 20 张照片：有山野和城市，也有桌上的小东西。另外整理了一个叫「向北的公路」的专题。</p>
+      </div>
+
+      <div class="photo-teaser">
+        <div class="photo-teaser__copy reveal">
+          <ul class="photo-teaser__cats" aria-label="摄影主题与帧数" data-render="photoCats">
+            <!-- JS 按作品分类计数 -->
+          </ul>
+
+          <div class="hero__actions" style="margin-top:0;">
+            <a class="btn btn--primary" href="photo.html" data-bind-href="home.photo.btn1.href"><span data-bind="home.photo.btn1.label">打开相册</span> <span aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="photo.html#journey" data-bind-href="home.photo.btn2.href" data-bind="home.photo.btn2.label">查看专题「向北的公路」</a>
+          </div>
+        </div>
+
+        <div class="viewfinder reveal" id="viewfinder" style="--delay:.12s" role="group" aria-label="精选作品取景框">
+          <span class="viewfinder__tab" aria-hidden="true"></span>
+          <div class="viewfinder__bar">
+            <span>VIEWFINDER / 取景框</span>
+            <span class="viewfinder__chip" id="vfChip">风景</span>
+          </div>
+          <div class="viewfinder__shot">
+            <div class="viewfinder__frame">
+              <img id="vfImg" src="assets/images/frames/above-clouds-full.webp" width="1600" height="1067" alt="清晨薄雾缠绕的山脊与远处山峰" loading="lazy" decoding="async">
+              <span class="viewfinder__count" id="vfCount" aria-hidden="true">01 / 05</span>
+            </div>
+            <span class="vf-corners" aria-hidden="true"></span>
+          </div>
+          <div class="viewfinder__meta">
+            <div class="viewfinder__place">
+              <strong id="vfTitle">晨雾山脊</strong>
+              <span id="vfSub">Misty Ridge · 北岭 · 望星台 · 2025</span>
+            </div>
+            <div class="viewfinder__readout" id="vfExif" aria-live="polite">35mm · f/8 · 1/250s · ISO 100</div>
+          </div>
+          <div class="viewfinder__foot">
+            <p class="viewfinder__note" id="vfNote">天刚亮就爬上观景台，雾从谷底缓慢升起来，几分钟后整片山脊都露了出来。</p>
+            <button class="vf-next" id="vfNext" type="button">换一帧 <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="viewfinder__ticks" id="vfTicks" role="group" aria-label="选择取景框中的作品"><!-- JS 渲染 --></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 03 技能（深色） ======================= -->
+  <section class="section section--dark" id="skills" data-block="skills" aria-labelledby="skills-title">
+    <div class="container">
+      <div class="section__head reveal">
+        <div>
+          <p class="kicker kicker--light"><i aria-hidden="true"></i><span data-bind="home.skills.kicker">技能</span> <em data-bind="home.skills.kickerEn">SKILLS</em></p>
+          <h2 class="display display--light" id="skills-title" data-bind="home.skills.title" data-rich="mark">四块拼图，<br><mark>各学了一点</mark>。</h2>
+        </div>
+        <p class="section__intro" data-bind="home.skills.intro">摄影、设计、工程和编程，都是平时会碰的东西。算不上精通，但一直在练。</p>
+      </div>
+
+      <div class="skill-bars" data-render="skillsBars" data-path="skills">
+        <!-- JS 渲染 -->
+      </div>
+
+      <div class="section__more reveal">
+        <a class="text-link" href="service.html" data-bind-href="home.skills.moreHref"><span data-bind="home.skills.moreLabel">看看技能与工具</span> <i aria-hidden="true">→</i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 博客（最新 3 篇，数据来自 data/blog.json） ======================= -->
+  <section class="section section--paper2" id="blogTeaser" data-block="blog" aria-labelledby="blog-teaser-title">
+    <div class="container">
+      <div class="section__head reveal">
+        <div>
+          <p class="kicker"><i aria-hidden="true"></i><span data-bind="home.blog.kicker">博客</span> <em data-bind="home.blog.kickerEn">JOURNAL</em></p>
+          <h2 class="display" id="blog-teaser-title" data-bind="home.blog.title" data-rich="mark">想到就写，<br><mark>写完就发</mark>。</h2>
+        </div>
+        <p class="section__intro" data-bind="home.blog.intro">关于代码、照片、书和歌的随手记录，没有固定更新频率。</p>
+      </div>
+
+      <div class="blog-latest" data-render="blogLatest">
+        <noscript><p class="noscript">最新文章需要启用 JavaScript 才能显示。可以直接访问 <a href="blog.html">博客页</a>。</p></noscript>
+      </div>
+
+      <div class="section__more reveal">
+        <a class="text-link" href="blog.html" data-bind-href="home.blog.moreHref"><span data-bind="home.blog.moreLabel">全部文章</span> <i aria-hidden="true">→</i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 数字 ======================= -->
+  <section class="section" aria-label="一些数字" data-block="stats">
+    <div class="container">
+      <div class="stats" data-render="stats" data-path="stats">
+        <!-- JS 渲染 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 04 关注 ======================= -->
+  <section class="section section--paper2" id="follow" data-block="follow" aria-labelledby="follow-title">
+    <div class="container follow-strip">
+      <div class="reveal">
+        <p class="kicker"><i aria-hidden="true"></i><span data-bind="home.follow.kicker">关注我</span> <em data-bind="home.follow.kickerEn">ELSEWHERE</em></p>
+        <h2 class="display" id="follow-title" data-bind="home.follow.title" data-rich="mark">换个地方，<br><mark>接着聊</mark>。</h2>
+        <p class="lead" style="margin-top:20px;max-width:26em;" data-bind="home.follow.lead">公众号【示例笔记】、GitHub、B 站、微博……平时潜水居多，偶尔冒个泡。</p>
+        <div class="follow-strip__pills" data-render="pills" data-path="home.follow.pills">
+          <!-- JS 渲染 -->
+        </div>
+      </div>
+
+      <div class="follow-strip__cards reveal" style="--delay:.12s" data-render="qrs" data-path="home.follow.qrs">
+        <!-- JS 渲染 -->
+      </div>
+    </div>
+
+    <div class="container" style="margin-top:clamp(40px, 5vw, 72px);">
+      <a class="gh-band reveal" href="https://github.com/linyao-example?tab=repositories" target="_blank" rel="noopener noreferrer" data-bind-href="home.follow.ghHref">
+        <span class="gh-band__copy">
+          <span class="gh-band__kicker" data-bind="home.follow.ghKicker">GITHUB · @LINYAO</span>
+          <span class="gh-band__title" data-bind="home.follow.ghTitle" data-rich="mark">代码和笔记，<mark>都放在这里</mark>。</span>
+        </span>
+        <span class="gh-band__arrow" aria-hidden="true"><svg><use href="#ico-arrow-ne"></use></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ======================= 05 联系 + 页脚 ======================= -->
+  <section class="contact-stage" id="contact" data-block="contact" aria-labelledby="contact-title">
+    <div class="container contact-grid">
+      <div class="reveal">
+        <p class="kicker kicker--light"><i aria-hidden="true"></i><span data-bind="home.contact.kicker">联系我</span> <em data-bind="home.contact.kickerEn">CONTACT</em></p>
+        <h2 class="display display--light" id="contact-title" data-bind="home.contact.title" data-rich="mark">有话想说？<br><mark>写信给我</mark>。</h2>
+        <p class="contact__lead" style="margin-top:24px;" data-bind="home.contact.lead">合作、交流、约拍，或者只是路过打个招呼，发邮件或留言都行，看到后会回复。</p>
+
+        <div class="mail-list" data-render="mails" data-path="home.contact.emails">
+          <!-- JS 渲染 -->
+        </div>
+
+        <div class="contact__mini" data-render="links" data-path="home.contact.mini">
+          <!-- JS 渲染 -->
+        </div>
+      </div>
+
+      <div class="reveal" style="--delay:.1s">
+        <div class="form-panel">
+          <div class="form-panel__head">
+            <span data-bind="home.contact.panelHead">INFO / 联系信息</span>
+            <span class="form-panel__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <h3 class="form-panel__title" data-bind="home.contact.panelTitle" data-rich="mark">通常<mark>在线</mark>，欢迎来信。</h3>
+          <dl class="facts" style="margin-bottom:26px;" data-render="facts" data-path="home.contact.panelFacts">
+            <!-- JS 渲染 -->
+          </dl>
+          <a class="btn btn--primary" href="contact.html"><span data-bind="home.contact.panelBtn">去留言板写一句</span> <svg aria-hidden="true"><use href="#ico-arrow"></use></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer__top">
+          <div class="footer__brand">
+            <a class="brand" href="index.html" aria-label="LINYAO 林爻，回到首页">
+              <svg class="brand__mark" aria-hidden="true"><use href="#ico-mark"></use></svg>
+              <span class="brand__word" data-bind="site.brandWord">LINYAO</span>
+              <span class="brand__cn" data-bind="site.brandCn">林爻</span>
+            </a>
+            <p data-bind="site.footerAbout">林爻的个人站：写点小工具，拍点照片，记点笔记。欢迎随便逛逛。</p>
+          </div>
+          <div class="footer__col">
+            <h3>站内 / SITEMAP</h3>
+            <a href="index.html">首页</a>
+        <a href="blog.html">博客</a>
+            <a href="works.html">项目</a>
+            <a href="photo.html">摄影</a>
+            <a href="service.html">技能</a>
+            <a href="about.html">关于</a>
+            <a href="followme.html">关注</a>
+            <a href="contact.html">联系</a>
+          </div>
+          <div class="footer__col">
+            <h3>项目 / PROJECTS</h3>
+            <div data-render="links" data-path="site.footerProjects"><!-- JS 渲染 --></div>
+          </div>
+          <div class="footer__col">
+            <h3>找到我 / ELSEWHERE</h3>
+            <div data-render="links" data-path="site.footerElsewhere"><!-- JS 渲染 --></div>
+          </div>
+        </div>
+        <div class="footer__base">
+          <p>© <span id="year">2026</span> <span data-bind="site.copyright">LINYAO · 林爻　保留所有权利</span></p>
+          <button class="footer__top-link" type="button" data-top>回到顶部 <svg aria-hidden="true"><use href="#ico-arrow-up"></use></svg></button>
+        </div>
+        <div class="footer__beian" aria-label="备案信息" data-render="beian" data-path="site.beian">
+          <!-- JS 渲染 -->
+        </div>
+      </div>
+    </footer>
+  </section>
+
+</main>
+
+<button class="to-top" id="to-top" type="button" aria-label="回到页面顶部">
+  <svg aria-hidden="true"><use href="#ico-arrow-up"></use></svg>
+</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
