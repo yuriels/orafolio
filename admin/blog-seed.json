@@ -76,9 +76,9 @@
   ],
   "posts": [
     {
-      "slug": "welcome-to-folio-site",
-      "title": "Folio Site 使用说明：从安装到发布第一篇",
-      "excerpt": "Folio Site 是一个自带纯 PHP 后台的个人站模板：前台零构建，后台可视化编辑，所有文案、项目、摄影与文章都保存在 JSON 文件里。",
+      "slug": "welcome-to-orafolio",
+      "title": "Orafolio 使用说明：从安装到发布第一篇",
+      "excerpt": "Orafolio 是一个自带纯 PHP 后台的个人站模板：前台零构建，后台可视化编辑，所有文案、项目、摄影与文章都保存在 JSON 文件里。",
       "category": "geek",
       "tags": [
         "建站",
@@ -90,7 +90,7 @@
       "coverW": 1600,
       "coverH": 900,
       "featured": true,
-      "content": "Folio Site 是一个**自带纯 PHP 后台的个人站模板**：前台是原生 HTML / CSS / JS，零构建、无外部依赖；后台在 `admin/` 目录，用引导向导安装，通过网页就能改文案、项目、摄影、博客、导航与主题。\n\n## 第一次部署\n\n1. 把整个目录上传到支持 PHP 7.4+ 的主机；\n2. 访问 `admin/install.php`，设置管理员密码并完成安装；\n3. 访问 `admin/` 登录后台，按左侧栏依次修改「页面文案」与「内容数据」。\n\n> 安装完成后，密码只保存在 `data/config.php` 中；`data/` 与 `uploads/` 目录都带有 `.htaccess`，禁止直接访问其中的敏感文件。\n\n## 数据放在哪里\n\n| 文件 | 内容 |\n| --- | --- |\n| `data/site.json` | 站点信息、页面文案、项目、技能、摄影作品与布局 |\n| `data/blog.json` | 博客文章与分类 |\n| `data/config.php` | 管理员密码哈希与 CSRF 密钥（仅安装时生成） |\n\n## 一段最小的自定义\n\n想改首页提示语，可以直接在后台的「首页 → 聚合模式」里改，也可以手动编辑 `assets/js/main.js` 里的默认数据：\n\n```js\naggregate: {\n  kicker: '聚合',\n  title: '序章，\\n由此**开启**。',\n  intro: '关于我、作品、摄影、博客、技能与关注，几张卡片聚合在一起；点任意一张，就进入对应的页面。',\n}\n```\n\n改完保存在后台里即可，不需要任何构建命令。"
+      "content": "Orafolio 是一个**自带纯 PHP 后台的个人站模板**：前台是原生 HTML / CSS / JS，零构建、无外部依赖；后台在 `admin/` 目录，用引导向导安装，通过网页就能改文案、项目、摄影、博客、导航与主题。\n\n## 第一次部署\n\n1. 把整个目录上传到支持 PHP 7.4+ 的主机；\n2. 访问 `admin/install.php`，设置管理员密码并完成安装；\n3. 访问 `admin/` 登录后台，按左侧栏依次修改「页面文案」与「内容数据」。\n\n> 安装完成后，密码只保存在 `data/config.php` 中；`data/` 与 `uploads/` 目录都带有 `.htaccess`，禁止直接访问其中的敏感文件。\n\n## 数据放在哪里\n\n| 文件 | 内容 |\n| --- | --- |\n| `data/site.json` | 站点信息、页面文案、项目、技能、摄影作品与布局 |\n| `data/blog.json` | 博客文章与分类 |\n| `data/config.php` | 管理员密码哈希与 CSRF 密钥（仅安装时生成） |\n\n## 一段最小的自定义\n\n想改首页提示语，可以直接在后台的「首页 → 聚合模式」里改，也可以手动编辑 `assets/js/main.js` 里的默认数据：\n\n```js\naggregate: {\n  kicker: '聚合',\n  title: '序章，\\n由此**开启**。',\n  intro: '关于我、作品、摄影、博客、技能与关注，几张卡片聚合在一起；点任意一张，就进入对应的页面。',\n}\n```\n\n改完保存在后台里即可，不需要任何构建命令。"
     },
     {
       "slug": "build-a-static-photo-gallery",
@@ -107,7 +107,7 @@
       "coverW": 1600,
       "coverH": 900,
       "featured": false,
-      "content": "相册页面最难的不是\"好看\"，而是让不同比例的照片各自找到合适的位置。这里记录 Folio Site 摄影页的三个做法。\n\n## 1. 12 栏错落网格\n\n每张作品只声明自己占几栏、用什么比例，剩下的交给 `grid-auto-flow: dense`：\n\n```css\n.gallery {\n  display: grid;\n  grid-template-columns: repeat(12, 1fr);\n  gap: 14px;\n  grid-auto-flow: dense;\n}\n.gallery .w4 { grid-column: span 4; }\n.gallery .w8 { grid-column: span 8; }\n```\n\n## 2. 取景框比例\n\n给容器一个 `aspect-ratio`，图片用 `object-fit: cover` 填满，就不会因为原始尺寸不同而跳动：\n\n- `r32` → 3 / 2\n- `r43` → 4 / 3\n- `r34` → 3 / 4\n- `r11` → 1 / 1\n\n## 3. 灯箱与键盘可达性\n\n灯箱打开时把焦点移入弹层，Esc 关闭，左右方向键切换；关闭后焦点回到触发的那张缩略图。图片的 `alt` 与说明都来自数据文件，替换作品时在后台一并填写即可。\n\n![](assets/images/blog/inline-demo-1.webp)"
+      "content": "相册页面最难的不是\"好看\"，而是让不同比例的照片各自找到合适的位置。这里记录 Orafolio 摄影页的三个做法。\n\n## 1. 12 栏错落网格\n\n每张作品只声明自己占几栏、用什么比例，剩下的交给 `grid-auto-flow: dense`：\n\n```css\n.gallery {\n  display: grid;\n  grid-template-columns: repeat(12, 1fr);\n  gap: 14px;\n  grid-auto-flow: dense;\n}\n.gallery .w4 { grid-column: span 4; }\n.gallery .w8 { grid-column: span 8; }\n```\n\n## 2. 取景框比例\n\n给容器一个 `aspect-ratio`，图片用 `object-fit: cover` 填满，就不会因为原始尺寸不同而跳动：\n\n- `r32` → 3 / 2\n- `r43` → 4 / 3\n- `r34` → 3 / 4\n- `r11` → 1 / 1\n\n## 3. 灯箱与键盘可达性\n\n灯箱打开时把焦点移入弹层，Esc 关闭，左右方向键切换；关闭后焦点回到触发的那张缩略图。图片的 `alt` 与说明都来自数据文件，替换作品时在后台一并填写即可。\n\n![](assets/images/blog/inline-demo-1.webp)"
     },
     {
       "slug": "notes-on-natural-light",

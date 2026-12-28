@@ -140,7 +140,7 @@ $body .= "主题: " . ($subject !== '' ? $subject : '（未填写）') . "\n";
 $body .= "时间: " . date('Y-m-d H:i:s') . "\n\n";
 $body .= $message . "\n";
 
-$headers = 'From: Folio Site <noreply@' . $fromDomain . ">\r\n";
+$headers = 'From: Orafolio <noreply@' . $fromDomain . ">\r\n";
 $headers .= 'Reply-To: ' . $email . "\r\n";
 $headers .= "MIME-Version: 1.0\r\n";
 $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";

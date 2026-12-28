@@ -1,4 +1,4 @@
-# Folio Site
+# Orafolio
 
 开源的个人站模板：个人主页 × 摄影集 × 博客 × 项目，自带原生 PHP 后台。零构建、不依赖数据库。
 
@@ -18,7 +18,7 @@
 任意静态服务器，或：
 
 ```powershell
-php -S 127.0.0.1:8161 -t folio-site
+php -S 127.0.0.1:8161 -t orafolio
 ```
 
 打开 <http://127.0.0.1:8161/>。读取不到 `data/site.json` 时会使用 `assets/js/main.js` 内置的默认数据。
@@ -27,14 +27,14 @@ php -S 127.0.0.1:8161 -t folio-site
 
 环境要求：PHP 7.4+（推荐 8.1+），`data/` 与 `uploads/` 可写，`upload_max_filesize ≥ 4M`、`post_max_size ≥ 8M`（内容图片单张上限 6 MB，建议 8M 以上）。
 
-1. 把 `folio-site/` 上传到站点根目录（宝塔环境下将 `data/` 与 `uploads/` 的所有者设为 `www`、权限设为 `755`）。
+1. 把 `orafolio/` 上传到站点根目录（宝塔环境下将 `data/` 与 `uploads/` 的所有者设为 `www`、权限设为 `755`）。
 2. 打开 `https://你的域名/admin/`，按安装向导设置管理员密码（至少 8 位）。
 3. 安装完成后删除 `admin/install.php`。
 
 本地连后台试跑：
 
 ```powershell
-php -d upload_max_filesize=16M -d post_max_size=24M -S 127.0.0.1:8161 -t folio-site
+php -d upload_max_filesize=16M -d post_max_size=24M -S 127.0.0.1:8161 -t orafolio
 ```
 
 访问 <http://127.0.0.1:8161/admin/> 跟随向导即可。忘记密码时：删除 `data/config.php`，重新上传并访问 `admin/install.php` 重设密码（已发布内容不受影响）。
@@ -55,7 +55,7 @@ location ~* ^/uploads/.*\.(php|phtml|phar|php[0-9])$ { return 403; }
 ## 目录结构
 
 ```
-folio-site/
+orafolio/
 ├─ index.html / blog.html / article.html / photo.html / works.html
 ├─ service.html / about.html / followme.html / contact.html / qrcode.html
 ├─ mailer.php                 留言表单处理

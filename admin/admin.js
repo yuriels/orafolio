@@ -35,14 +35,14 @@
     return r ? r[2] : 4 / 3;
   };
 
-  // 页面内容键（与 admin/lib.php 的 folio_content_schema() 对应）
+  // 页面内容键（与 admin/lib.php 的 ora_content_schema() 对应）
   const CONTENT_KEYS = ['site', 'home', 'projects', 'projectsPage', 'skills', 'servicePage', 'stats', 'social', 'followPage', 'aboutPage', 'contactPage', 'qrcodePage', 'photoPage'];
 
   const BLOG_COLORS = ['violet', 'cyan', 'sun', 'coral', 'ink'];
   const BLOG_COLOR_OPTS = [['violet', '紫 violet'], ['cyan', '青 cyan'], ['sun', '氦黄 sun'], ['coral', '珊瑚 coral'], ['ink', '墨蓝 ink']];
   const BLOG_PAGE_DEFAULT = { kicker: '博客', kickerEn: 'JOURNAL', title: '字里行间', intro: '', emptyTitle: '这里还没有文章', emptyText: '' };
 
-  /* ---------- 页面板块顺序 / 显隐 & 导航栏顺序（与 admin/lib.php 的 folio_layout_pages() / folio_nav_ids() 对应） ---------- */
+  /* ---------- 页面板块顺序 / 显隐 & 导航栏顺序（与 admin/lib.php 的 ora_layout_pages() / ora_nav_ids() 对应） ---------- */
   // 每个板块：[id, 名称, 说明, 预览定位选择器, 是否固定]
   const LAYOUT_PAGES = [
     { key: 'home', label: '首页', file: 'index.html', href: '../index.html', tab: 'home', blocks: [
@@ -335,7 +335,7 @@
     return d;
   }
 
-  /* ---------- 博客数据规整（与 admin/lib.php 的 folio_sanitize_blog 对应） ---------- */
+  /* ---------- 博客数据规整（与 admin/lib.php 的 ora_sanitize_blog 对应） ---------- */
   function todayStr() {
     const d = new Date();
     return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
@@ -3042,7 +3042,7 @@
           </span>
         </button>
       </div>
-      <p class="notice">登录页右上角也可以随时切换主题。主题只记在当前浏览器（<code>localStorage</code> 的 <code>folio.admin.theme</code>），不会写入 <code>data/site.json</code>，也不影响访客看到的前台页面。</p>`;
+      <p class="notice">登录页右上角也可以随时切换主题。主题只记在当前浏览器（<code>localStorage</code> 的 <code>ora.admin.theme</code>），不会写入 <code>data/site.json</code>，也不影响访客看到的前台页面。</p>`;
     syncThemeButtons();
   }
 
@@ -3274,7 +3274,7 @@
       </div>
       <div class="jsec">
         <h3 class="jsec__title">上传更新包</h3>
-        <p class="jsec__desc">压缩包可以是站点根目录打包（如 <code>folio-site/index.html…</code>），也可以直接以 <code>index.html</code> 开头。更新会自动跳过 <code>data/</code> 与 <code>uploads/</code>：<b>内容数据、管理员密码与已上传的图片都不会被覆盖</b>；将被替换的小文件（≤ 2 MB）会先备份到 <code>data/backups/files-时间/</code>（保留最近 3 份）。</p>
+        <p class="jsec__desc">压缩包可以是站点根目录打包（如 <code>orafolio/index.html…</code>），也可以直接以 <code>index.html</code> 开头。更新会自动跳过 <code>data/</code> 与 <code>uploads/</code>：<b>内容数据、管理员密码与已上传的图片都不会被覆盖</b>；将被替换的小文件（≤ 2 MB）会先备份到 <code>data/backups/files-时间/</code>（保留最近 3 份）。</p>
         <div class="updrop" id="updateDrop" role="button" tabindex="0" aria-label="拖拽更新压缩包到这里，或点击选择 zip 文件">
           <span class="updrop__icon" aria-hidden="true">⇪</span>
           <strong>把更新压缩包拖到这里</strong>
@@ -3944,7 +3944,7 @@
     if (!sel) return;
     preview.scrollSel = sel;
     if (!preview.ready) return;
-    postToPreview({ type: 'folio:preview-scroll', selector: sel });
+    postToPreview({ type: 'ora:preview-scroll', selector: sel });
   }
 
   function scrollPreviewSec() {
@@ -3954,7 +3954,7 @@
 
   function pushPreviewNow() {
     if (!preview.ready || !preview.src || !state.data) return;
-    postToPreview({ type: 'folio:preview-data', data: state.data, blog: state.data.blog || null });
+    postToPreview({ type: 'ora:preview-data', data: state.data, blog: state.data.blog || null });
   }
 
   function schedulePreview() {
@@ -4039,7 +4039,7 @@
   }
 
   /* ---------- 实时预览栏：拖动左缘调宽（桌面端 ≥1240px；宽度写入 --prev-w 并记住） ---------- */
-  const PREV_KEY = 'folio.admin.previewWidth';
+  const PREV_KEY = 'ora.admin.previewWidth';
   const PREV_MIN = 360;     // 预览栏最窄
   const MAIN_MIN = 520;     // 编辑区至少保留的宽度
   const SPLIT_W = 10;       // 拖拽条宽度（与 CSS --split-w 一致）
@@ -4146,8 +4146,8 @@
   /* ------------------------------------------------------------------------
      事件绑定
      ------------------------------------------------------------------------ */
-  /* ---------- 外观主题：浅色「冷纸」/ 深色「墨夜」/ 跟随系统（localStorage: folio.admin.theme） ---------- */
-  const THEME_KEY = 'folio.admin.theme';
+  /* ---------- 外观主题：浅色「冷纸」/ 深色「墨夜」/ 跟随系统（localStorage: ora.admin.theme） ---------- */
+  const THEME_KEY = 'ora.admin.theme';
   const THEME_MODES = ['light', 'dark', 'auto'];
   const themeMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   let themeMode = 'light';
@@ -4280,7 +4280,7 @@
       if (!frameEl || e.source !== frameEl.contentWindow) return;
       const msg = e.data;
       if (!msg || typeof msg !== 'object') return;
-      if (msg.type === 'folio:preview-ready') {
+      if (msg.type === 'ora:preview-ready') {
         preview.ready = true;
         pushPreviewNow();
         scrollPreview(preview.scrollSel);

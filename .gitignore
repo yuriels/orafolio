@@ -8,4 +8,4 @@
 /uploads/*
 !/uploads/.htaccess
 !/uploads/index.html
-/admin/.folio-update-*
+/admin/.ora-update-*

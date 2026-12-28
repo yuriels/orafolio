@@ -17,7 +17,7 @@ declare(strict_types=1);
  * 缺失时从 admin/blog-seed.json 复制；备份在 data/backups/blog-*.json。
  */
 
-const FOLIO_VERSION = '3.1.0';
+const ORA_VERSION = '3.1.0';
 const LINYAO_MAX_WORKS = 120;
 const LINYAO_MAX_UPLOAD_BYTES = 12582912; // 12 MB / 张（摄影作品）
 const LINYAO_MAX_IMAGE_BYTES = 6291456;   // 6 MB / 张（页面内容图片）
@@ -29,42 +29,42 @@ const LINYAO_UPDATE_MAX_ENTRIES = 5000;    // 压缩包内条目数上限
 /* --------------------------------------------------------------------------
    路径
    -------------------------------------------------------------------------- */
-function folio_root(): string
+function ora_root(): string
 {
     return dirname(__DIR__);
 }
 
-function folio_data_dir(): string
+function ora_data_dir(): string
 {
-    return folio_root() . '/data';
+    return ora_root() . '/data';
 }
 
-function folio_uploads_dir(): string
+function ora_uploads_dir(): string
 {
-    return folio_root() . '/uploads';
+    return ora_root() . '/uploads';
 }
 
-function folio_config_path(): string
+function ora_config_path(): string
 {
-    return folio_data_dir() . '/config.php';
+    return ora_data_dir() . '/config.php';
 }
 
-function folio_site_path(): string
+function ora_site_path(): string
 {
-    return folio_data_dir() . '/site.json';
+    return ora_data_dir() . '/site.json';
 }
 
-function folio_seed_path(): string
+function ora_seed_path(): string
 {
     return __DIR__ . '/seed.json';
 }
 
-function folio_blog_path(): string
+function ora_blog_path(): string
 {
-    return folio_data_dir() . '/blog.json';
+    return ora_data_dir() . '/blog.json';
 }
 
-function folio_blog_seed_path(): string
+function ora_blog_seed_path(): string
 {
     return __DIR__ . '/blog-seed.json';
 }
@@ -72,9 +72,9 @@ function folio_blog_seed_path(): string
 /* --------------------------------------------------------------------------
    安装状态与配置
    -------------------------------------------------------------------------- */
-function folio_load_config(): ?array
+function ora_load_config(): ?array
 {
-    $path = folio_config_path();
+    $path = ora_config_path();
     if (!is_file($path)) {
         return null;
     }
@@ -85,12 +85,12 @@ function folio_load_config(): ?array
     return $cfg;
 }
 
-function folio_is_installed(): bool
+function ora_is_installed(): bool
 {
-    return folio_load_config() !== null;
+    return ora_load_config() !== null;
 }
 
-function folio_is_https(): bool
+function ora_is_https(): bool
 {
     if (!empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off') {
         return true;
@@ -117,13 +117,13 @@ function folio_is_https(): bool
    通过本站上传到 Pixora 的媒体记录在 data/pixora-media.json（url → { id, base, at }），
    用于在保存更改时清理不再被引用的旧图（仅 Pixora 的 pxi_ 接入令牌有删除权限；自定义图床不自动删除）。
    -------------------------------------------------------------------------- */
-function folio_pixora_ledger_path(): string
+function ora_pixora_ledger_path(): string
 {
-    return folio_data_dir() . '/pixora-media.json';
+    return ora_data_dir() . '/pixora-media.json';
 }
 
 /** 自定义图床的默认附加配置。 */
-function folio_pixora_default_custom(): array
+function ora_pixora_default_custom(): array
 {
     return ['field' => 'file', 'headers' => '', 'fields' => '', 'url_path' => 'url'];
 }
@@ -134,14 +134,14 @@ function folio_pixora_default_custom(): array
  * @param array<string, mixed>|null $cfg
  * @return array{enabled:bool, driver:string, base_url:string, token:string, custom:array{field:string, headers:string, fields:string, url_path:string}, updated_at:string, last_ok_at:string}
  */
-function folio_pixora_config(?array $cfg = null): array
+function ora_pixora_config(?array $cfg = null): array
 {
     if ($cfg === null) {
-        $cfg = folio_load_config();
+        $cfg = ora_load_config();
     }
     $p = is_array($cfg) && isset($cfg['pixora']) && is_array($cfg['pixora']) ? $cfg['pixora'] : [];
     $c = isset($p['custom']) && is_array($p['custom']) ? $p['custom'] : [];
-    $def = folio_pixora_default_custom();
+    $def = ora_pixora_default_custom();
     $custom = [
         'field' => isset($c['field']) && is_string($c['field']) && $c['field'] !== '' ? $c['field'] : $def['field'],
         'headers' => isset($c['headers']) && is_string($c['headers']) ? $c['headers'] : '',
@@ -159,7 +159,7 @@ function folio_pixora_config(?array $cfg = null): array
     ];
 }
 
-function folio_pixora_token_kind(string $token): string
+function ora_pixora_token_kind(string $token): string
 {
     if (strpos($token, 'pxi_') === 0) {
         return 'pxi';
@@ -170,13 +170,13 @@ function folio_pixora_token_kind(string $token): string
     return '';
 }
 
-function folio_pixora_token_valid(string $token): bool
+function ora_pixora_token_valid(string $token): bool
 {
     return (bool)preg_match('/^(?:pxi|pxr)_[A-Za-z0-9_-]{8,}$/', $token);
 }
 
 /** 把令牌打码成 pxi_abc…wxyz 供后台界面显示。 */
-function folio_pixora_mask(string $token): string
+function ora_pixora_mask(string $token): string
 {
     if ($token === '') {
         return '';
@@ -191,7 +191,7 @@ function folio_pixora_mask(string $token): string
  * 判断主机名是否解析到公网地址：拒绝 localhost / 内网 / 回环 / 链路本地 / 保留地址，
  * 也拒绝无法解析的主机，避免图床地址被用来探测服务器所在内网（SSRF）。
  */
-function folio_host_is_public(string $host): bool
+function ora_host_is_public(string $host): bool
 {
     $host = strtolower(trim($host, '[]'));
     if ($host === '' || $host === 'localhost' || substr($host, -10) === '.localhost' || substr($host, -6) === '.local' || substr($host, -9) === '.internal' || substr($host, -6) === '.localdomain') {
@@ -229,7 +229,7 @@ function folio_host_is_public(string $host): bool
 }
 
 /** 规范化站点地址（http/https、无账号信息、无空白、必须指向公网主机），非法返回 null。 */
-function folio_pixora_clean_base(string $base): ?string
+function ora_pixora_clean_base(string $base): ?string
 {
     $base = trim($base);
     if ($base === '' || strlen($base) > 300 || preg_match('/[\s\x00-\x1f"\'<>\\\\]/', $base)) {
@@ -245,14 +245,14 @@ function folio_pixora_clean_base(string $base): ?string
     if (!preg_match('~^[A-Za-z0-9.-]+$|^\[[0-9A-Fa-f:]+\]$~', (string)$parts['host'])) {
         return null;
     }
-    if (!folio_host_is_public((string)$parts['host'])) {
+    if (!ora_host_is_public((string)$parts['host'])) {
         return null;
     }
     return rtrim($base, '/');
 }
 
 /** 站点根地址的源（scheme://host[:port]），用于判断本地记录是否属于当前 Pixora 站点。 */
-function folio_pixora_origin(string $base): string
+function ora_pixora_origin(string $base): string
 {
     $parts = parse_url(trim($base));
     if (!is_array($parts) || empty($parts['scheme']) || empty($parts['host'])) {
@@ -269,7 +269,7 @@ function folio_pixora_origin(string $base): string
  * 由站点地址推导媒体接口（同一地址：POST 上传 / GET 列表 / DELETE {接口}/{id}）。
  * 支持站点根地址、完整接口地址（…/api/v1/media 或 …/api/v1/upload）与兼容链接（index.php?r=…）。
  */
-function folio_pixora_endpoint(string $base): string
+function ora_pixora_endpoint(string $base): string
 {
     $base = rtrim(trim($base), '/');
     if ($base === '') {
@@ -285,20 +285,20 @@ function folio_pixora_endpoint(string $base): string
 }
 
 /** 启用开关打开、地址与必填项齐全时才算生效（Pixora 还要求令牌格式正确；自定义图床令牌可选）。 */
-function folio_pixora_active(?array $cfg = null): bool
+function ora_pixora_active(?array $cfg = null): bool
 {
-    $p = folio_pixora_config($cfg);
+    $p = ora_pixora_config($cfg);
     if (!$p['enabled'] || $p['base_url'] === '') {
         return false;
     }
     if ($p['driver'] === 'custom') {
         return (bool)preg_match('~^https?://~i', $p['base_url']);
     }
-    return folio_pixora_token_valid($p['token']);
+    return ora_pixora_token_valid($p['token']);
 }
 
 /** 自定义图床的访问令牌（可选）：非空时只能是可打印 ASCII，不含空白与控制字符。 */
-function folio_custom_token_valid(string $token): bool
+function ora_custom_token_valid(string $token): bool
 {
     return $token === '' || (strlen($token) <= 500 && (bool)preg_match('/^[\x21-\x7e]+$/', $token));
 }
@@ -308,7 +308,7 @@ function folio_custom_token_valid(string $token): bool
  *
  * @return array{0: array<string, string>|null, 1: string}
  */
-function folio_pixora_parse_headers(string $raw): array
+function ora_pixora_parse_headers(string $raw): array
 {
     $out = [];
     foreach (preg_split('/\r\n|\r|\n/', $raw) ?: [] as $line) {
@@ -323,7 +323,7 @@ function folio_pixora_parse_headers(string $raw): array
         $name = trim(substr($line, 0, $pos));
         $value = trim(substr($line, $pos + 1));
         if (!preg_match('/^[A-Za-z0-9!#$%&\'*+.^_`|~-]{1,64}$/', $name)) {
-            return [null, '附加请求头的名称不合法：' . folio_text($name, 40)];
+            return [null, '附加请求头的名称不合法：' . ora_text($name, 40)];
         }
         $lname = strtolower($name);
         if (in_array($lname, ['host', 'content-length', 'content-type', 'transfer-encoding', 'connection', 'authorization', 'proxy-authorization', 'upgrade', 'expect'], true)) {
@@ -345,7 +345,7 @@ function folio_pixora_parse_headers(string $raw): array
  *
  * @return array{0: array<string, string>|null, 1: string}
  */
-function folio_pixora_parse_fields(string $raw): array
+function ora_pixora_parse_fields(string $raw): array
 {
     $out = [];
     foreach (preg_split('/\r\n|\r|\n/', $raw) ?: [] as $line) {
@@ -360,7 +360,7 @@ function folio_pixora_parse_fields(string $raw): array
         $k = trim($k);
         $v = trim($v);
         if (!preg_match('/^[A-Za-z0-9_.\[\]-]{1,64}$/', $k)) {
-            return [null, '附加表单字段的名称不合法：' . folio_text($k, 40)];
+            return [null, '附加表单字段的名称不合法：' . ora_text($k, 40)];
         }
         if (strlen($v) > 2000 || preg_match('/[\x00-\x1f\x7f]/', $v)) {
             return [null, '附加表单字段「' . $k . '」的值不合法（不能超过 2000 字符或包含换行 / 控制字符）。'];
@@ -374,7 +374,7 @@ function folio_pixora_parse_fields(string $raw): array
 }
 
 /** 按点路径读取 JSON 中的标量值，支持数组下标（如 data.links.url、data.0.url 或 data[0].url）。 */
-function folio_json_path_value($data, string $path): ?string
+function ora_json_path_value($data, string $path): ?string
 {
     $path = trim($path);
     if ($path === '') {
@@ -412,22 +412,22 @@ function folio_json_path_value($data, string $path): ?string
  * @param array<string, mixed>|null $cfg
  * @return array<string, mixed>
  */
-function folio_pixora_public(?array $cfg = null): array
+function ora_pixora_public(?array $cfg = null): array
 {
-    $p = folio_pixora_config($cfg);
-    $ledger = folio_pixora_ledger_load();
+    $p = ora_pixora_config($cfg);
+    $ledger = ora_pixora_ledger_load();
     $http = function_exists('curl_init') ? 'curl' : ((bool)filter_var(ini_get('allow_url_fopen'), FILTER_VALIDATE_BOOLEAN) ? 'stream' : '');
     $driver = $p['driver'];
     return [
         'driver' => $driver,
         'enabled' => $p['enabled'],
         'baseUrl' => $p['base_url'],
-        'endpoint' => ($driver === 'pixora' && $p['base_url'] !== '') ? folio_pixora_endpoint($p['base_url']) : $p['base_url'],
+        'endpoint' => ($driver === 'pixora' && $p['base_url'] !== '') ? ora_pixora_endpoint($p['base_url']) : $p['base_url'],
         'tokenSet' => $p['token'] !== '',
-        'tokenMasked' => folio_pixora_mask($p['token']),
-        'tokenKind' => $driver === 'pixora' ? folio_pixora_token_kind($p['token']) : ($p['token'] !== '' ? 'bearer' : ''),
+        'tokenMasked' => ora_pixora_mask($p['token']),
+        'tokenKind' => $driver === 'pixora' ? ora_pixora_token_kind($p['token']) : ($p['token'] !== '' ? 'bearer' : ''),
         'custom' => $p['custom'],
-        'active' => folio_pixora_active($cfg),
+        'active' => ora_pixora_active($cfg),
         'updatedAt' => $p['updated_at'],
         'lastOkAt' => $p['last_ok_at'],
         'mediaCount' => count($ledger),
@@ -442,9 +442,9 @@ function folio_pixora_public(?array $cfg = null): array
  *
  * @param array<string, mixed> $pixora
  */
-function folio_pixora_save_config(array $pixora): bool
+function ora_pixora_save_config(array $pixora): bool
 {
-    $cfg = folio_load_config();
+    $cfg = ora_load_config();
     if ($cfg === null) {
         return false;
     }
@@ -454,7 +454,7 @@ function folio_pixora_save_config(array $pixora): bool
         . "// 忘记密码时：在服务器上删除本文件，再重新打开 admin/install.php 重设密码（不影响已发布的内容）；\n"
         . "// 建议安装完成后删除 admin/install.php，重设密码时再临时上传。\n"
         . "return " . var_export($cfg, true) . ";\n";
-    $path = folio_config_path();
+    $path = ora_config_path();
     $tmp = $path . '.tmp-' . bin2hex(random_bytes(4));
     if (@file_put_contents($tmp, $php, LOCK_EX) !== false) {
         @chmod($tmp, 0640);
@@ -480,9 +480,9 @@ function folio_pixora_save_config(array $pixora): bool
 /**
  * @return array<string, array{id:int, base:string, at:string}>
  */
-function folio_pixora_ledger_load(): array
+function ora_pixora_ledger_load(): array
 {
-    $path = folio_pixora_ledger_path();
+    $path = ora_pixora_ledger_path();
     $raw = is_file($path) ? @file_get_contents($path) : '';
     $data = is_string($raw) && $raw !== '' ? json_decode($raw, true) : null;
     $out = [];
@@ -492,7 +492,7 @@ function folio_pixora_ledger_load(): array
                 continue;
             }
             $id = (int)($entry['id'] ?? 0);
-            if ($id <= 0 || !folio_safe_remote_image_url($url)) {
+            if ($id <= 0 || !ora_safe_remote_image_url($url)) {
                 continue;
             }
             $out[$url] = [
@@ -508,25 +508,25 @@ function folio_pixora_ledger_load(): array
 /**
  * @param array<string, array{id:int, base:string, at:string}> $ledger
  */
-function folio_pixora_ledger_save(array $ledger): void
+function ora_pixora_ledger_save(array $ledger): void
 {
     if (count($ledger) > 1000) {
         $ledger = array_slice($ledger, -1000, null, true);
     }
     $json = json_encode((object)$ledger, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
     if (is_string($json)) {
-        @file_put_contents(folio_pixora_ledger_path(), $json . "\n", LOCK_EX);
+        @file_put_contents(ora_pixora_ledger_path(), $json . "\n", LOCK_EX);
     }
 }
 
-function folio_pixora_ledger_add(string $url, int $id, string $base): void
+function ora_pixora_ledger_add(string $url, int $id, string $base): void
 {
-    if ($id <= 0 || !folio_safe_remote_image_url($url)) {
+    if ($id <= 0 || !ora_safe_remote_image_url($url)) {
         return;
     }
-    $ledger = folio_pixora_ledger_load();
-    $ledger[$url] = ['id' => $id, 'base' => folio_pixora_origin($base), 'at' => date('c')];
-    folio_pixora_ledger_save($ledger);
+    $ledger = ora_pixora_ledger_load();
+    $ledger[$url] = ['id' => $id, 'base' => ora_pixora_origin($base), 'at' => date('c')];
+    ora_pixora_ledger_save($ledger);
 }
 
 /**
@@ -535,7 +535,7 @@ function folio_pixora_ledger_add(string $url, int $id, string $base): void
  * @param string[] $headers
  * @return array{ok:bool, status:int, body:string, error:string}
  */
-function folio_http_request(string $method, string $url, array $headers = [], ?string $body = null, int $timeout = 20): array
+function ora_http_request(string $method, string $url, array $headers = [], ?string $body = null, int $timeout = 20): array
 {
     $method = strtoupper($method);
     if (function_exists('curl_init')) {
@@ -601,9 +601,9 @@ function folio_http_request(string $method, string $url, array $headers = [], ?s
  *
  * @return array{ok:bool, error?:string, status?:int, url?:string, thumb?:string, id?:int, width?:int, height?:int, bytes?:int}
  */
-function folio_pixora_upload(string $baseUrl, string $token, string $filePath, string $filename, string $mime, int $timeout = 30): array
+function ora_pixora_upload(string $baseUrl, string $token, string $filePath, string $filename, string $mime, int $timeout = 30): array
 {
-    $endpoint = folio_pixora_endpoint($baseUrl);
+    $endpoint = ora_pixora_endpoint($baseUrl);
     if ($endpoint === '') {
         return ['ok' => false, 'error' => '尚未填写 Pixora 站点地址'];
     }
@@ -615,13 +615,13 @@ function folio_pixora_upload(string $baseUrl, string $token, string $filePath, s
     if (!is_string($safeName) || $safeName === '') {
         $safeName = 'image';
     }
-    $boundary = '----FolioMail' . bin2hex(random_bytes(12));
+    $boundary = '----OraMail' . bin2hex(random_bytes(12));
     $body = "--{$boundary}\r\n"
         . 'Content-Disposition: form-data; name="file"; filename="' . $safeName . "\"\r\n"
         . 'Content-Type: ' . $mime . "\r\n\r\n"
         . $data . "\r\n"
         . "--{$boundary}--\r\n";
-    $res = folio_http_request('POST', $endpoint, [
+    $res = ora_http_request('POST', $endpoint, [
         'Authorization: Bearer ' . $token,
         'Accept: application/json',
         'Content-Type: multipart/form-data; boundary=' . $boundary,
@@ -638,7 +638,7 @@ function folio_pixora_upload(string $baseUrl, string $token, string $filePath, s
     }
     $d = $payload['data'];
     $url = isset($d['url']) && is_string($d['url']) ? trim($d['url']) : '';
-    $safeUrl = folio_safe_remote_image_url($url);
+    $safeUrl = ora_safe_remote_image_url($url);
     if ($safeUrl === null) {
         return ['ok' => false, 'status' => $status, 'error' => 'Pixora 返回的图片地址无效'];
     }
@@ -658,12 +658,12 @@ function folio_pixora_upload(string $baseUrl, string $token, string $filePath, s
  * 上传一张本地临时图片到自定义 HTTP 图床接口（POST multipart/form-data，任意兼容接口）。
  * 支持自定义文件字段名、附加表单字段、附加请求头、可选 Bearer 令牌，以及从 JSON 路径或纯文本响应里取图片直链。
  *
- * @param array<string, mixed> $cfg folio_pixora_config() 的返回值（driver=custom）
+ * @param array<string, mixed> $cfg ora_pixora_config() 的返回值（driver=custom）
  * @return array{ok:bool, error?:string, status?:int, url?:string, id?:int, via?:string}
  */
-function folio_custom_upload(array $cfg, string $filePath, string $filename, string $mime, int $timeout = 30): array
+function ora_custom_upload(array $cfg, string $filePath, string $filename, string $mime, int $timeout = 30): array
 {
-    $endpoint = folio_pixora_clean_base((string)($cfg['base_url'] ?? ''));
+    $endpoint = ora_pixora_clean_base((string)($cfg['base_url'] ?? ''));
     if ($endpoint === null) {
         return ['ok' => false, 'error' => '尚未填写有效的上传接口地址（需为 http/https 公网地址）'];
     }
@@ -675,14 +675,14 @@ function folio_custom_upload(array $cfg, string $filePath, string $filename, str
     if (!is_string($safeName) || $safeName === '') {
         $safeName = 'image';
     }
-    $custom = is_array($cfg['custom'] ?? null) ? $cfg['custom'] : folio_pixora_default_custom();
+    $custom = is_array($cfg['custom'] ?? null) ? $cfg['custom'] : ora_pixora_default_custom();
     $field = (string)($custom['field'] ?? 'file');
-    [$extraFields] = folio_pixora_parse_fields((string)($custom['fields'] ?? ''));
-    [$extraHeaders] = folio_pixora_parse_headers((string)($custom['headers'] ?? ''));
+    [$extraFields] = ora_pixora_parse_fields((string)($custom['fields'] ?? ''));
+    [$extraHeaders] = ora_pixora_parse_headers((string)($custom['headers'] ?? ''));
     $extraFields = is_array($extraFields) ? $extraFields : [];
     $extraHeaders = is_array($extraHeaders) ? $extraHeaders : [];
 
-    $boundary = '----FolioBed' . bin2hex(random_bytes(12));
+    $boundary = '----OraBed' . bin2hex(random_bytes(12));
     $body = '';
     foreach ($extraFields as $k => $v) {
         $body .= "--{$boundary}\r\n"
@@ -715,7 +715,7 @@ function folio_custom_upload(array $cfg, string $filePath, string $filename, str
     $headers[] = 'Content-Type: multipart/form-data; boundary=' . $boundary;
     $headers[] = 'Content-Length: ' . strlen($body);
 
-    $res = folio_http_request('POST', $endpoint, $headers, $body, $timeout);
+    $res = ora_http_request('POST', $endpoint, $headers, $body, $timeout);
     if (!$res['ok']) {
         return ['ok' => false, 'error' => '无法连接到图床：' . ($res['error'] !== '' ? $res['error'] : '网络错误')];
     }
@@ -726,7 +726,7 @@ function folio_custom_upload(array $cfg, string $filePath, string $filename, str
     if (is_array($payload)) {
         foreach (['message', 'msg', 'error', 'reason', 'detail'] as $k) {
             if (isset($payload[$k]) && is_string($payload[$k]) && $payload[$k] !== '') {
-                $upstreamMsg = folio_text($payload[$k], 160);
+                $upstreamMsg = ora_text($payload[$k], 160);
                 break;
             }
         }
@@ -739,7 +739,7 @@ function folio_custom_upload(array $cfg, string $filePath, string $filename, str
         if (!is_array($payload)) {
             return ['ok' => false, 'status' => $status, 'error' => '图床返回的不是 JSON（HTTP ' . $status . '）；如果接口直接返回图片直链，请把「图片地址路径」留空。'];
         }
-        $url = folio_json_path_value($payload, $urlPath);
+        $url = ora_json_path_value($payload, $urlPath);
         if ($url === null || trim($url) === '') {
             return ['ok' => false, 'status' => $status, 'error' => '在图床返回的 JSON 中找不到图片地址（路径：' . $urlPath . '）' . ($upstreamMsg !== '' ? '：' . $upstreamMsg : '') . '；请检查「图片地址路径」设置。'];
         }
@@ -752,11 +752,11 @@ function folio_custom_upload(array $cfg, string $filePath, string $filename, str
     if (strpos($url, '//') === 0) {
         $url = (string)(parse_url($endpoint, PHP_URL_SCHEME) ?: 'https') . ':' . $url;
     } elseif ($url !== '' && $url[0] === '/') {
-        $url = folio_pixora_origin($endpoint) . $url;
+        $url = ora_pixora_origin($endpoint) . $url;
     }
-    $safeUrl = folio_safe_remote_image_url($url);
+    $safeUrl = ora_safe_remote_image_url($url);
     if ($safeUrl === null) {
-        return ['ok' => false, 'status' => $status, 'error' => '图床返回的图片地址无效：' . folio_text($url, 120)];
+        return ['ok' => false, 'status' => $status, 'error' => '图床返回的图片地址无效：' . ora_text($url, 120)];
     }
     return ['ok' => true, 'status' => $status, 'url' => $safeUrl, 'id' => 0, 'via' => 'custom'];
 }
@@ -766,13 +766,13 @@ function folio_custom_upload(array $cfg, string $filePath, string $filename, str
  *
  * @return array{ok:bool, error?:string, status?:int, url?:string, thumb?:string, id?:int, width?:int, height?:int, bytes?:int, via?:string}
  */
-function folio_storage_upload(string $filePath, string $filename, string $mime, int $timeout = 30): array
+function ora_storage_upload(string $filePath, string $filename, string $mime, int $timeout = 30): array
 {
-    $p = folio_pixora_config();
+    $p = ora_pixora_config();
     if ($p['driver'] === 'custom') {
-        return folio_custom_upload($p, $filePath, $filename, $mime, $timeout);
+        return ora_custom_upload($p, $filePath, $filename, $mime, $timeout);
     }
-    $res = folio_pixora_upload($p['base_url'], $p['token'], $filePath, $filename, $mime, $timeout);
+    $res = ora_pixora_upload($p['base_url'], $p['token'], $filePath, $filename, $mime, $timeout);
     if (!empty($res['ok'])) {
         $res['via'] = 'pixora';
     }
@@ -780,16 +780,16 @@ function folio_storage_upload(string $filePath, string $filename, string $mime, 
 }
 
 /** 删除 Pixora 媒体（DELETE {媒体接口}/{id}），成功或已不存在（404）返回 true。 */
-function folio_pixora_delete_media(string $baseUrl, string $token, int $id, int $timeout = 15): bool
+function ora_pixora_delete_media(string $baseUrl, string $token, int $id, int $timeout = 15): bool
 {
     if ($id <= 0) {
         return false;
     }
-    $endpoint = folio_pixora_endpoint($baseUrl);
+    $endpoint = ora_pixora_endpoint($baseUrl);
     if ($endpoint === '') {
         return false;
     }
-    $res = folio_http_request('DELETE', $endpoint . '/' . $id, [
+    $res = ora_http_request('DELETE', $endpoint . '/' . $id, [
         'Authorization: Bearer ' . $token,
         'Accept: application/json',
     ], null, $timeout);
@@ -801,23 +801,23 @@ function folio_pixora_delete_media(string $baseUrl, string $token, int $id, int 
  *
  * @return array{ok:bool, error?:string, message?:string, total?:int, kind?:string, status?:int}
  */
-function folio_pixora_test(string $baseUrl, string $token): array
+function ora_pixora_test(string $baseUrl, string $token): array
 {
-    $base = folio_pixora_clean_base($baseUrl);
+    $base = ora_pixora_clean_base($baseUrl);
     if ($base === null) {
         return ['ok' => false, 'error' => '请填写有效的 Pixora 站点地址（以 http:// 或 https:// 开头，例如 https://img.example.com）。'];
     }
-    $endpoint = folio_pixora_endpoint($base);
-    $kind = folio_pixora_token_kind($token);
+    $endpoint = ora_pixora_endpoint($base);
+    $kind = ora_pixora_token_kind($token);
     if ($kind === '') {
         return ['ok' => false, 'error' => '请填写 Pixora 接入令牌（以 pxi_ 或 pxr_ 开头）。'];
     }
     if ($kind === 'pxi') {
-        if (!folio_pixora_token_valid($token)) {
+        if (!ora_pixora_token_valid($token)) {
             return ['ok' => false, 'error' => '接入令牌格式不正确：pxi_ 后面的字符太少，请检查是否复制完整。'];
         }
         $url = $endpoint . (strpos($endpoint, '?') === false ? '?' : '&') . 'per_page=1';
-        $res = folio_http_request('GET', $url, ['Authorization: Bearer ' . $token, 'Accept: application/json'], null, 15);
+        $res = ora_http_request('GET', $url, ['Authorization: Bearer ' . $token, 'Accept: application/json'], null, 15);
         if (!$res['ok']) {
             return ['ok' => false, 'error' => '无法连接到 Pixora：' . ($res['error'] !== '' ? $res['error'] : '网络错误') . '（请检查站点地址与服务器网络）'];
         }
@@ -834,7 +834,7 @@ function folio_pixora_test(string $baseUrl, string $token): array
         return ['ok' => false, 'status' => $status, 'error' => 'Pixora 拒绝了请求：' . $msg];
     }
     // pxr_ 个人 API 令牌：只能上传，不带令牌访问一次接口确认站点可达
-    $res = folio_http_request('GET', $endpoint, ['Accept: application/json'], null, 15);
+    $res = ora_http_request('GET', $endpoint, ['Accept: application/json'], null, 15);
     if (!$res['ok']) {
         return ['ok' => false, 'error' => '无法连接到 Pixora：' . ($res['error'] !== '' ? $res['error'] : '网络错误') . '（请检查站点地址与服务器网络）'];
     }
@@ -856,7 +856,7 @@ function folio_pixora_test(string $baseUrl, string $token): array
  * @param mixed $node
  * @param array<string, bool> $set
  */
-function folio_pixora_collect_urls($node, array &$set): void
+function ora_pixora_collect_urls($node, array &$set): void
 {
     if (is_string($node)) {
         if (preg_match('~^https?://~i', $node)) {
@@ -866,7 +866,7 @@ function folio_pixora_collect_urls($node, array &$set): void
     }
     if (is_array($node)) {
         foreach ($node as $v) {
-            folio_pixora_collect_urls($v, $set);
+            ora_pixora_collect_urls($v, $set);
         }
     }
 }
@@ -880,21 +880,21 @@ function folio_pixora_collect_urls($node, array &$set): void
  * @param array<string, mixed> $newBlog
  * @return string[] 已从 Pixora 删除的图片直链
  */
-function folio_pixora_cleanup(array $oldSite, array $oldBlog, array $newSite, array $newBlog): array
+function ora_pixora_cleanup(array $oldSite, array $oldBlog, array $newSite, array $newBlog): array
 {
-    $cfg = folio_pixora_config();
-    if ($cfg['driver'] !== 'pixora' || $cfg['base_url'] === '' || folio_pixora_token_kind($cfg['token']) !== 'pxi') {
+    $cfg = ora_pixora_config();
+    if ($cfg['driver'] !== 'pixora' || $cfg['base_url'] === '' || ora_pixora_token_kind($cfg['token']) !== 'pxi') {
         return [];
     }
-    $ledger = folio_pixora_ledger_load();
+    $ledger = ora_pixora_ledger_load();
     if (!$ledger) {
         return [];
     }
     $old = [];
     $new = [];
-    folio_pixora_collect_urls([$oldSite, $oldBlog], $old);
-    folio_pixora_collect_urls([$newSite, $newBlog], $new);
-    $origin = folio_pixora_origin($cfg['base_url']);
+    ora_pixora_collect_urls([$oldSite, $oldBlog], $old);
+    ora_pixora_collect_urls([$newSite, $newBlog], $new);
+    $origin = ora_pixora_origin($cfg['base_url']);
     $removed = [];
     $changed = false;
     foreach (array_keys($old) as $url) {
@@ -905,14 +905,14 @@ function folio_pixora_cleanup(array $oldSite, array $oldBlog, array $newSite, ar
         if ($entry['base'] === '' || $entry['base'] !== $origin) {
             continue; // 不是当前 Pixora 站点上传的媒体，不动
         }
-        if (folio_pixora_delete_media($cfg['base_url'], $cfg['token'], $entry['id'])) {
+        if (ora_pixora_delete_media($cfg['base_url'], $cfg['token'], $entry['id'])) {
             unset($ledger[$url]);
             $removed[] = $url;
             $changed = true;
         }
     }
     if ($changed) {
-        folio_pixora_ledger_save($ledger);
+        ora_pixora_ledger_save($ledger);
     }
     return $removed;
 }
@@ -922,12 +922,12 @@ function folio_pixora_cleanup(array $oldSite, array $oldBlog, array $newSite, ar
    读取 GitHub 用户的公开仓库（GET /users/{user} 与 /users/{user}/repos），
    映射为后台「内容数据 → 项目作品」的字段；由后台合并进 projects 草稿，点「保存更改」才写入。
    同步偏好（用户名 / 是否含 Fork / 是否覆盖文字 / 可选令牌）保存在 data/config.php 的 github 字段，
-   令牌只在服务器端使用，不返回明文。测试时可用环境变量 FOLIO_GITHUB_API_BASE 指向本地 mock 接口。
+   令牌只在服务器端使用，不返回明文。测试时可用环境变量 ORA_GITHUB_API_BASE 指向本地 mock 接口。
    -------------------------------------------------------------------------- */
-function folio_github_config(?array $cfg = null): array
+function ora_github_config(?array $cfg = null): array
 {
     if ($cfg === null) {
-        $cfg = folio_load_config();
+        $cfg = ora_load_config();
     }
     $g = is_array($cfg) && isset($cfg['github']) && is_array($cfg['github']) ? $cfg['github'] : [];
     return [
@@ -939,13 +939,13 @@ function folio_github_config(?array $cfg = null): array
     ];
 }
 
-function folio_github_token_valid(string $token): bool
+function ora_github_token_valid(string $token): bool
 {
     return (bool)preg_match('/^(?:gh[pousr]_[A-Za-z0-9_]{16,240}|github_pat_[A-Za-z0-9_]{20,240})$/', $token);
 }
 
 /** 把 GitHub 令牌打码成 ghp_abc…wxyz 供后台界面显示。 */
-function folio_github_mask(string $token): string
+function ora_github_mask(string $token): string
 {
     if ($token === '') {
         return '';
@@ -962,17 +962,17 @@ function folio_github_mask(string $token): string
  * @param array<string, mixed>|null $cfg
  * @return array<string, mixed>
  */
-function folio_github_public(?array $cfg = null): array
+function ora_github_public(?array $cfg = null): array
 {
-    $g = folio_github_config($cfg);
+    $g = ora_github_config($cfg);
     return [
         'user' => $g['user'],
         'includeForks' => $g['include_forks'],
         'overwrite' => $g['overwrite'],
         'tokenSet' => $g['token'] !== '',
-        'tokenMasked' => folio_github_mask($g['token']),
+        'tokenMasked' => ora_github_mask($g['token']),
         'updatedAt' => $g['updated_at'],
-        'apiBase' => folio_github_api_base() === 'https://api.github.com' ? 'https://api.github.com' : 'custom',
+        'apiBase' => ora_github_api_base() === 'https://api.github.com' ? 'https://api.github.com' : 'custom',
     ];
 }
 
@@ -981,9 +981,9 @@ function folio_github_public(?array $cfg = null): array
  *
  * @param array<string, mixed> $github
  */
-function folio_github_save_config(array $github): bool
+function ora_github_save_config(array $github): bool
 {
-    $cfg = folio_load_config();
+    $cfg = ora_load_config();
     if ($cfg === null) {
         return false;
     }
@@ -993,7 +993,7 @@ function folio_github_save_config(array $github): bool
         . "// 忘记密码时：在服务器上删除本文件，再重新打开 admin/install.php 重设密码（不影响已发布的内容）；\n"
         . "// 建议安装完成后删除 admin/install.php，重设密码时再临时上传。\n"
         . "return " . var_export($cfg, true) . ";\n";
-    $path = folio_config_path();
+    $path = ora_config_path();
     $tmp = $path . '.tmp-' . bin2hex(random_bytes(4));
     if (@file_put_contents($tmp, $php, LOCK_EX) !== false) {
         @chmod($tmp, 0640);
@@ -1015,10 +1015,10 @@ function folio_github_save_config(array $github): bool
     return $ok;
 }
 
-/** GitHub API 根地址（测试可用环境变量 FOLIO_GITHUB_API_BASE 覆盖）。 */
-function folio_github_api_base(): string
+/** GitHub API 根地址（测试可用环境变量 ORA_GITHUB_API_BASE 覆盖）。 */
+function ora_github_api_base(): string
 {
-    $env = getenv('FOLIO_GITHUB_API_BASE');
+    $env = getenv('ORA_GITHUB_API_BASE');
     if (is_string($env) && preg_match('~^https?://[^\s"\'<>]+$~i', $env)) {
         return rtrim($env, '/');
     }
@@ -1026,7 +1026,7 @@ function folio_github_api_base(): string
 }
 
 /** 规范化 GitHub 用户名：允许直接粘贴主页链接或 @用户名。 */
-function folio_github_clean_user(string $u): string
+function ora_github_clean_user(string $u): string
 {
     $u = trim($u);
     $u = preg_replace('~^https?://(?:www\.)?github\.com/~i', '', $u) ?? $u;
@@ -1036,7 +1036,7 @@ function folio_github_clean_user(string $u): string
     return trim($u);
 }
 
-function folio_github_user_valid(string $u): bool
+function ora_github_user_valid(string $u): bool
 {
     return (bool)preg_match('/^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/', $u);
 }
@@ -1046,17 +1046,17 @@ function folio_github_user_valid(string $u): bool
  *
  * @return array{ok:bool, status:int, data?:mixed, error?:string}
  */
-function folio_github_get(string $path, string $token = ''): array
+function ora_github_get(string $path, string $token = ''): array
 {
     $headers = [
         'Accept: application/vnd.github+json',
-        'User-Agent: Folio-Site/' . FOLIO_VERSION,
+        'User-Agent: Orafolio/' . ORA_VERSION,
         'X-GitHub-Api-Version: 2022-11-28',
     ];
     if ($token !== '') {
         $headers[] = 'Authorization: Bearer ' . $token;
     }
-    $res = folio_http_request('GET', folio_github_api_base() . $path, $headers, null, 25);
+    $res = ora_http_request('GET', ora_github_api_base() . $path, $headers, null, 25);
     if (!$res['ok'] || (int)$res['status'] === 0) {
         return ['ok' => false, 'status' => 0, 'error' => '无法连接到 GitHub，请检查服务器网络后重试。' . ($res['error'] !== '' ? '（' . $res['error'] . '）' : '')];
     }
@@ -1087,7 +1087,7 @@ function folio_github_get(string $path, string $token = ''): array
  * @param array<string, mixed> $r GitHub /users/{user}/repos 返回的单个仓库
  * @return array<string, mixed>|null
  */
-function folio_github_map_repo(array $r, string $login): ?array
+function ora_github_map_repo(array $r, string $login): ?array
 {
     $name = trim((string)(is_scalar($r['name'] ?? null) ? $r['name'] : ''));
     $htmlUrl = trim((string)(is_scalar($r['html_url'] ?? null) ? $r['html_url'] : ''));
@@ -1106,7 +1106,7 @@ function folio_github_map_repo(array $r, string $login): ?array
             if (!is_scalar($t)) {
                 continue;
             }
-            $t = folio_text($t, 24);
+            $t = ora_text($t, 24);
             if ($t !== '' && !in_array($t, $topics, true)) {
                 $topics[] = $t;
             }
@@ -1127,12 +1127,12 @@ function folio_github_map_repo(array $r, string $login): ?array
         $slug = 'repo';
     }
 
-    $nameT = folio_text($name, 30);
-    $tagline = $desc !== '' ? folio_text($desc, 80) : folio_text($name . ' · GitHub 开源仓库', 80);
-    $text = $desc !== '' ? folio_text($desc, 600) : $tagline;
+    $nameT = ora_text($name, 30);
+    $tagline = $desc !== '' ? ora_text($desc, 80) : ora_text($name . ' · GitHub 开源仓库', 80);
+    $text = $desc !== '' ? ora_text($desc, 600) : $tagline;
     $techParts = [];
     if ($lang !== '') {
-        $techParts[] = folio_text($lang, 24);
+        $techParts[] = ora_text($lang, 24);
     }
     foreach ($topics as $t) {
         if (count($techParts) >= 4) {
@@ -1140,7 +1140,7 @@ function folio_github_map_repo(array $r, string $login): ?array
         }
         $techParts[] = $t;
     }
-    $tech = folio_text(implode(' · ', $techParts), 60);
+    $tech = ora_text(implode(' · ', $techParts), 60);
 
     // 按名称 / 主题 / 简介猜一个中文分类（已有项目同步时不会改分类）
     $hint = strtolower($name . ' ' . implode(' ', $topics) . ' ' . $desc);
@@ -1161,7 +1161,7 @@ function folio_github_map_repo(array $r, string $login): ?array
         }
     }
 
-    $tag = folio_text('GITHUB · ' . strtoupper($lang !== '' ? $lang : 'OPEN SOURCE'), 40);
+    $tag = ora_text('GITHUB · ' . strtoupper($lang !== '' ? $lang : 'OPEN SOURCE'), 40);
     // 规格行顺序：Stars / 更新 / 语言 / 主页 / 入口（已有项目合并时只改同名的行，自定义行保留）
     $specs = [];
     $specs[] = ['k' => 'Stars', 'v' => $stars . ' Stars' . ($forks > 0 ? ' · ' . $forks . ' Forks' : '')];
@@ -1169,18 +1169,18 @@ function folio_github_map_repo(array $r, string $login): ?array
         $specs[] = ['k' => '更新', 'v' => $pushedDate];
     }
     if ($lang !== '') {
-        $specs[] = ['k' => '语言', 'v' => folio_text($lang, 30)];
+        $specs[] = ['k' => '语言', 'v' => ora_text($lang, 30)];
     }
     $home = trim((string)(is_scalar($r['homepage'] ?? null) ? $r['homepage'] : ''));
     if ($home !== '') {
         if (!preg_match('~^https?://~i', $home)) {
             $home = 'https://' . ltrim($home, '/');
         }
-        if (folio_safe_remote_image_url($home) !== null || filter_var($home, FILTER_VALIDATE_URL) !== false) {
-            $specs[] = ['k' => '主页', 'v' => folio_text($home, 120)];
+        if (ora_safe_remote_image_url($home) !== null || filter_var($home, FILTER_VALIDATE_URL) !== false) {
+            $specs[] = ['k' => '主页', 'v' => ora_text($home, 120)];
         }
     }
-    $specs[] = ['k' => '入口', 'v' => folio_text('[github.com/' . $full . '](' . $htmlUrl . ')', 200)];
+    $specs[] = ['k' => '入口', 'v' => ora_text('[github.com/' . $full . '](' . $htmlUrl . ')', 200)];
     $specs = array_slice($specs, 0, 6);
 
     $owner = preg_replace('/[^A-Za-z0-9_.-]/', '', (string)(strstr($full, '/', true) ?: $login));
@@ -1192,30 +1192,30 @@ function folio_github_map_repo(array $r, string $login): ?array
     return [
         'id' => $slug,
         'name' => $nameT,
-        'em' => folio_text(strtoupper($lang !== '' ? $lang : 'REPO'), 24),
+        'em' => ora_text(strtoupper($lang !== '' ? $lang : 'REPO'), 24),
         'cat' => $cat,
         'tag' => $tag,
         'tagline' => $tagline,
         'tech' => $tech,
         'text' => $text,
         'specs' => $specs,
-        'linkLabel' => folio_text('在 GitHub 查看 ' . $name, 40),
+        'linkLabel' => ora_text('在 GitHub 查看 ' . $name, 40),
         'linkHref' => $htmlUrl,
         'img' => $og,
-        'imgAlt' => folio_text($name . ($desc !== '' ? '：' . $desc : ''), 140),
+        'imgAlt' => ora_text($name . ($desc !== '' ? '：' . $desc : ''), 140),
         'imgW' => 1200,
         'imgH' => 600,
         'stage' => 'ink',
         'contain' => true,
         'home' => false,
         'barName' => $nameT,
-        'barText' => folio_text($tagline, 40),
-        'barRight' => folio_text('github.com/' . $full, 60),
+        'barText' => ora_text($tagline, 40),
+        'barRight' => ora_text('github.com/' . $full, 60),
         'repo' => [
             'full_name' => $full,
             'html_url' => $htmlUrl,
             'name' => $name,
-            'description' => folio_text($desc, 200),
+            'description' => ora_text($desc, 200),
             'language' => $lang,
             'stars' => $stars,
             'forks' => $forks,
@@ -1234,19 +1234,19 @@ function folio_github_map_repo(array $r, string $login): ?array
  *
  * @return array<string, mixed>
  */
-function folio_github_sync(string $user, bool $includeForks = false, string $token = ''): array
+function ora_github_sync(string $user, bool $includeForks = false, string $token = ''): array
 {
-    $user = folio_github_clean_user($user);
-    if (!folio_github_user_valid($user)) {
+    $user = ora_github_clean_user($user);
+    if (!ora_github_user_valid($user)) {
         return ['ok' => false, 'error' => 'GitHub 用户名格式不正确：只能包含字母、数字与连字符（例如 linyao-example）。'];
     }
-    $prof = folio_github_get('/users/' . rawurlencode($user), $token);
+    $prof = ora_github_get('/users/' . rawurlencode($user), $token);
     if (empty($prof['ok'])) {
         return ['ok' => false, 'error' => (string)($prof['error'] ?? '读取 GitHub 用户失败')];
     }
     $p = is_array($prof['data']) ? $prof['data'] : [];
     $login = isset($p['login']) && is_string($p['login']) && $p['login'] !== '' ? $p['login'] : $user;
-    $repos = folio_github_get('/users/' . rawurlencode($login) . '/repos?per_page=100&type=owner&sort=updated', $token);
+    $repos = ora_github_get('/users/' . rawurlencode($login) . '/repos?per_page=100&type=owner&sort=updated', $token);
     if (empty($repos['ok'])) {
         return ['ok' => false, 'error' => (string)($repos['error'] ?? '读取 GitHub 仓库失败')];
     }
@@ -1263,7 +1263,7 @@ function folio_github_sync(string $user, bool $includeForks = false, string $tok
             $skippedForks++;
             continue;
         }
-        $item = folio_github_map_repo($r, $login);
+        $item = ora_github_map_repo($r, $login);
         if ($item === null) {
             $skippedOther++;
             continue;
@@ -1297,7 +1297,7 @@ function folio_github_sync(string $user, bool $includeForks = false, string $tok
 /* --------------------------------------------------------------------------
    目录 / 环境
    -------------------------------------------------------------------------- */
-function folio_bytes(string $v): int
+function ora_bytes(string $v): int
 {
     $v = trim($v);
     if ($v === '') {
@@ -1317,7 +1317,7 @@ function folio_bytes(string $v): int
     return (int)$n;
 }
 
-function folio_dir_writable(string $dir): bool
+function ora_dir_writable(string $dir): bool
 {
     if (!is_dir($dir)) {
         @mkdir($dir, 0755, true);
@@ -1330,14 +1330,14 @@ function folio_dir_writable(string $dir): bool
  *
  * @return array<int, array<string, mixed>>
  */
-function folio_env_checks(): array
+function ora_env_checks(): array
 {
-    $dataDir = folio_dir_writable(folio_data_dir());
-    $uploadsDir = folio_dir_writable(folio_uploads_dir());
-    $cfgOk = !is_file(folio_config_path()) || is_writable(folio_config_path());
-    $upMax = folio_bytes((string)ini_get('upload_max_filesize'));
-    $postMax = folio_bytes((string)ini_get('post_max_size'));
-    $https = folio_is_https();
+    $dataDir = ora_dir_writable(ora_data_dir());
+    $uploadsDir = ora_dir_writable(ora_uploads_dir());
+    $cfgOk = !is_file(ora_config_path()) || is_writable(ora_config_path());
+    $upMax = ora_bytes((string)ini_get('upload_max_filesize'));
+    $postMax = ora_bytes((string)ini_get('post_max_size'));
+    $https = ora_is_https();
     $uploadsOn = (bool)filter_var(ini_get('file_uploads'), FILTER_VALIDATE_BOOLEAN) || (string)ini_get('file_uploads') === '1';
 
     return [
@@ -1401,7 +1401,7 @@ function folio_env_checks(): array
 /**
  * @param array<int, array<string, mixed>> $checks
  */
-function folio_checks_pass(array $checks): bool
+function ora_checks_pass(array $checks): bool
 {
     foreach ($checks as $c) {
         if (($c['level'] ?? '') === 'fail' && empty($c['ok'])) {
@@ -1411,9 +1411,9 @@ function folio_checks_pass(array $checks): bool
     return true;
 }
 
-function folio_ensure_protection_files(): void
+function ora_ensure_protection_files(): void
 {
-    $dataHt = folio_data_dir() . '/.htaccess';
+    $dataHt = ora_data_dir() . '/.htaccess';
     $oldHt = is_file($dataHt) ? (string)@file_get_contents($dataHt) : '';
     // data/site.json 与 data/blog.json 需要被前台页面读取；其余（config.php、backups/、临时文件）一律禁止外部访问
     $grant = "<IfModule mod_authz_core.c>\n    Require all granted\n  </IfModule>\n  <IfModule !mod_authz_core.c>\n    Order allow,deny\n    Allow from all\n  </IfModule>";
@@ -1424,11 +1424,11 @@ function folio_ensure_protection_files(): void
     if (!is_file($dataHt) || strpos($oldHt, 'blog.json') === false || strpos($oldHt, '^(site|blog)') === false) {
         @file_put_contents($dataHt, $wantHt);
     }
-    $upHt = folio_uploads_dir() . '/.htaccess';
+    $upHt = ora_uploads_dir() . '/.htaccess';
     if (!is_file($upHt)) {
         @file_put_contents($upHt, "# 上传目录只存放图片：禁止执行任何脚本\n<FilesMatch \"\\.(php|phtml|phar|php[0-9]?|pl|py|cgi|sh|asp|aspx|jsp)$\">\n  <IfModule mod_authz_core.c>\n    Require all denied\n  </IfModule>\n  <IfModule !mod_authz_core.c>\n    Order allow,deny\n    Deny from all\n  </IfModule>\n</FilesMatch>\nRemoveHandler .php .phtml .phar .php3 .php4 .php5 .php7 .php8\nRemoveType .php .phtml .phar\nOptions -ExecCGI -Indexes\nAddType text/plain .php .phtml .phar\n");
     }
-    foreach ([folio_data_dir(), folio_uploads_dir()] as $dir) {
+    foreach ([ora_data_dir(), ora_uploads_dir()] as $dir) {
         $idx = $dir . '/index.html';
         if (!is_file($idx)) {
             @file_put_contents($idx, '');
@@ -1439,7 +1439,7 @@ function folio_ensure_protection_files(): void
 /* --------------------------------------------------------------------------
    Session / 输出
    -------------------------------------------------------------------------- */
-function folio_admin_session(): void
+function ora_admin_session(): void
 {
     if (session_status() === PHP_SESSION_ACTIVE) {
         return;
@@ -1451,13 +1451,13 @@ function folio_admin_session(): void
     }
     ini_set('session.use_strict_mode', '1');
     ini_set('session.use_only_cookies', '1');
-    session_name('folio_admin');
+    session_name('ora_admin');
     session_set_cookie_params([
         'lifetime' => 0,
         'path' => $path,
         'httponly' => true,
         'samesite' => 'Lax',
-        'secure' => folio_is_https(),
+        'secure' => ora_is_https(),
     ]);
     session_start();
 }
@@ -1466,16 +1466,16 @@ function folio_admin_session(): void
    登录限速（按 IP 持久化，不依赖会话 Cookie，重启 PHP 后仍有效）
    记录保存在 data/tmp-login-throttle.json（被 data/.htaccess 屏蔽，更新包与打包都会忽略）
    -------------------------------------------------------------------------- */
-const FOLIO_LOGIN_MAX_FAILS = 5;
-const FOLIO_LOGIN_LOCK_SECONDS = 600;
-const FOLIO_LOGIN_WINDOW_SECONDS = 3600;
+const ORA_LOGIN_MAX_FAILS = 5;
+const ORA_LOGIN_LOCK_SECONDS = 600;
+const ORA_LOGIN_WINDOW_SECONDS = 3600;
 
-function folio_login_throttle_path(): string
+function ora_login_throttle_path(): string
 {
-    return folio_data_dir() . '/tmp-login-throttle.json';
+    return ora_data_dir() . '/tmp-login-throttle.json';
 }
 
-function folio_login_client_ip(): string
+function ora_login_client_ip(): string
 {
     $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
     return filter_var($ip, FILTER_VALIDATE_IP) ? $ip : 'unknown';
@@ -1487,13 +1487,13 @@ function folio_login_client_ip(): string
  * @param callable(array<string, array{fails:int, last:int, until:int}>): array<string, array{fails:int, last:int, until:int}> $fn
  * @return mixed
  */
-function folio_login_throttle_tx(callable $fn)
+function ora_login_throttle_tx(callable $fn)
 {
-    $dir = folio_data_dir();
+    $dir = ora_data_dir();
     if (!is_dir($dir)) {
         @mkdir($dir, 0755, true);
     }
-    $path = folio_login_throttle_path();
+    $path = ora_login_throttle_path();
     $fh = @fopen($path, 'c+');
     if (!$fh) {
         return $fn([]);
@@ -1507,7 +1507,7 @@ function folio_login_throttle_tx(callable $fn)
         }
         $now = time();
         foreach ($data as $ip => $row) {
-            if (!is_array($row) || ($now - (int)($row['last'] ?? 0)) > FOLIO_LOGIN_WINDOW_SECONDS) {
+            if (!is_array($row) || ($now - (int)($row['last'] ?? 0)) > ORA_LOGIN_WINDOW_SECONDS) {
                 unset($data[$ip]);
             }
         }
@@ -1524,23 +1524,23 @@ function folio_login_throttle_tx(callable $fn)
 }
 
 /** 返回 0 表示可以尝试登录；否则返回还要等待的秒数。 */
-function folio_login_throttle_wait(string $ip): int
+function ora_login_throttle_wait(string $ip): int
 {
-    $out = folio_login_throttle_tx(function (array $data): array {
+    $out = ora_login_throttle_tx(function (array $data): array {
         return $data;
     });
     $until = is_array($out) && isset($out[$ip]['until']) ? (int)$out[$ip]['until'] : 0;
     return max(0, $until - time());
 }
 
-function folio_login_throttle_fail(string $ip): void
+function ora_login_throttle_fail(string $ip): void
 {
-    folio_login_throttle_tx(function (array $data) use ($ip): array {
+    ora_login_throttle_tx(function (array $data) use ($ip): array {
         $row = $data[$ip] ?? ['fails' => 0, 'last' => 0, 'until' => 0];
         $row['fails'] = (int)($row['fails'] ?? 0) + 1;
         $row['last'] = time();
-        if ($row['fails'] >= FOLIO_LOGIN_MAX_FAILS) {
-            $row['until'] = time() + FOLIO_LOGIN_LOCK_SECONDS;
+        if ($row['fails'] >= ORA_LOGIN_MAX_FAILS) {
+            $row['until'] = time() + ORA_LOGIN_LOCK_SECONDS;
             $row['fails'] = 0;
         }
         $data[$ip] = $row;
@@ -1548,9 +1548,9 @@ function folio_login_throttle_fail(string $ip): void
     });
 }
 
-function folio_login_throttle_clear(string $ip): void
+function ora_login_throttle_clear(string $ip): void
 {
-    folio_login_throttle_tx(function (array $data) use ($ip): array {
+    ora_login_throttle_tx(function (array $data) use ($ip): array {
         unset($data[$ip]);
         return $data;
     });
@@ -1559,7 +1559,7 @@ function folio_login_throttle_clear(string $ip): void
 /**
  * @param mixed $data
  */
-function folio_json_out($data, int $code = 200): void
+function ora_json_out($data, int $code = 200): void
 {
     http_response_code($code);
     header('Content-Type: application/json; charset=utf-8');
@@ -1568,15 +1568,15 @@ function folio_json_out($data, int $code = 200): void
     exit;
 }
 
-function folio_fail(string $message, int $code = 400, array $extra = []): void
+function ora_fail(string $message, int $code = 400, array $extra = []): void
 {
-    folio_json_out(array_merge(['ok' => false, 'error' => $message], $extra), $code);
+    ora_json_out(array_merge(['ok' => false, 'error' => $message], $extra), $code);
 }
 
 /**
  * @return array<string, mixed>
  */
-function folio_read_json(): array
+function ora_read_json(): array
 {
     $raw = file_get_contents('php://input');
     if (!is_string($raw) || $raw === '') {
@@ -1586,7 +1586,7 @@ function folio_read_json(): array
     return is_array($data) ? $data : [];
 }
 
-function folio_h(string $s): string
+function ora_h(string $s): string
 {
     return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
@@ -1597,13 +1597,13 @@ function folio_h(string $s): string
 /**
  * @return array<string, mixed>
  */
-function folio_seed_defaults(): array
+function ora_seed_defaults(): array
 {
     static $cache = null;
     if (is_array($cache)) {
         return $cache;
     }
-    $raw = is_file(folio_seed_path()) ? file_get_contents(folio_seed_path()) : '';
+    $raw = is_file(ora_seed_path()) ? file_get_contents(ora_seed_path()) : '';
     $data = is_string($raw) && $raw !== '' ? json_decode($raw, true) : null;
     $cache = is_array($data) ? $data : [];
     return $cache;
@@ -1614,7 +1614,7 @@ function folio_seed_defaults(): array
  *
  * @param mixed $a
  */
-function folio_is_list($a): bool
+function ora_is_list($a): bool
 {
     if (!is_array($a)) {
         return false;
@@ -1632,7 +1632,7 @@ function folio_is_list($a): bool
  * @param mixed $defaults
  * @return mixed
  */
-function folio_merge_defaults($data, $defaults)
+function ora_merge_defaults($data, $defaults)
 {
     if (!is_array($defaults)) {
         return $data === null ? $defaults : $data;
@@ -1640,15 +1640,15 @@ function folio_merge_defaults($data, $defaults)
     if (!is_array($data)) {
         return $defaults;
     }
-    if (folio_is_list($defaults)) {
+    if (ora_is_list($defaults)) {
         return count($data) ? $data : $defaults;
     }
     $out = $data;
     foreach ($defaults as $k => $dv) {
         if (!array_key_exists($k, $out) || $out[$k] === null) {
             $out[$k] = $dv;
-        } elseif (is_array($dv) && !folio_is_list($dv) && is_array($out[$k])) {
-            $out[$k] = folio_merge_defaults($out[$k], $dv);
+        } elseif (is_array($dv) && !ora_is_list($dv) && is_array($out[$k])) {
+            $out[$k] = ora_merge_defaults($out[$k], $dv);
         }
     }
     return $out;
@@ -1664,18 +1664,18 @@ function folio_merge_defaults($data, $defaults)
  *
  * @return array<string, mixed>
  */
-function folio_read_site(): array
+function ora_read_site(): array
 {
-    $path = folio_site_path();
-    if (!is_file($path) && is_file(folio_seed_path())) {
-        @copy(folio_seed_path(), $path);
+    $path = ora_site_path();
+    if (!is_file($path) && is_file(ora_seed_path())) {
+        @copy(ora_seed_path(), $path);
     }
     $raw = is_file($path) ? file_get_contents($path) : '';
     $data = is_string($raw) && $raw !== '' ? json_decode($raw, true) : null;
     $data = is_array($data) ? $data : [];
-    $defaults = folio_seed_defaults();
+    $defaults = ora_seed_defaults();
     if ($defaults) {
-        $data = folio_merge_defaults($data, $defaults);
+        $data = ora_merge_defaults($data, $defaults);
     }
     return $data;
 }
@@ -1685,13 +1685,13 @@ function folio_read_site(): array
  *
  * @param array<string, mixed> $data
  */
-function folio_write_site(array $data): bool
+function ora_write_site(array $data): bool
 {
-    $dir = folio_data_dir();
+    $dir = ora_data_dir();
     if (!is_dir($dir) && !@mkdir($dir, 0755, true)) {
         return false;
     }
-    $path = folio_site_path();
+    $path = ora_site_path();
 
     if (is_file($path)) {
         $bdir = $dir . '/backups';
@@ -1734,13 +1734,13 @@ function folio_write_site(array $data): bool
 /**
  * @return array<string, mixed>
  */
-function folio_blog_seed_defaults(): array
+function ora_blog_seed_defaults(): array
 {
     static $cache = null;
     if (is_array($cache)) {
         return $cache;
     }
-    $raw = is_file(folio_blog_seed_path()) ? file_get_contents(folio_blog_seed_path()) : '';
+    $raw = is_file(ora_blog_seed_path()) ? file_get_contents(ora_blog_seed_path()) : '';
     $data = is_string($raw) && $raw !== '' ? json_decode($raw, true) : null;
     $cache = is_array($data) ? $data : [];
     return $cache;
@@ -1752,23 +1752,23 @@ function folio_blog_seed_defaults(): array
  *
  * @return array<string, mixed>
  */
-function folio_read_blog(): array
+function ora_read_blog(): array
 {
-    $path = folio_blog_path();
-    if (!is_file($path) && is_file(folio_blog_seed_path())) {
-        @copy(folio_blog_seed_path(), $path);
+    $path = ora_blog_path();
+    if (!is_file($path) && is_file(ora_blog_seed_path())) {
+        @copy(ora_blog_seed_path(), $path);
     }
     $raw = is_file($path) ? file_get_contents($path) : '';
     $data = is_string($raw) && $raw !== '' ? json_decode($raw, true) : null;
     $data = is_array($data) ? $data : [];
-    $seed = folio_blog_seed_defaults();
+    $seed = ora_blog_seed_defaults();
     foreach (['page', 'categories', 'posts'] as $k) {
         if (!array_key_exists($k, $data) || $data[$k] === null || !is_array($data[$k])) {
             $data[$k] = isset($seed[$k]) && is_array($seed[$k]) ? $seed[$k] : [];
         }
     }
     if (!empty($seed['page']) && is_array($seed['page'])) {
-        $data['page'] = folio_merge_defaults($data['page'], $seed['page']);
+        $data['page'] = ora_merge_defaults($data['page'], $seed['page']);
     }
     $data['categories'] = array_values($data['categories']);
     $data['posts'] = array_values($data['posts']);
@@ -1781,13 +1781,13 @@ function folio_read_blog(): array
  *
  * @param array<string, mixed> $data
  */
-function folio_write_blog(array $data): bool
+function ora_write_blog(array $data): bool
 {
-    $dir = folio_data_dir();
+    $dir = ora_data_dir();
     if (!is_dir($dir) && !@mkdir($dir, 0755, true)) {
         return false;
     }
-    $path = folio_blog_path();
+    $path = ora_blog_path();
 
     if (is_file($path)) {
         $bdir = $dir . '/backups';
@@ -1826,7 +1826,7 @@ function folio_write_blog(array $data): bool
 /**
  * 把文章正文（Markdown）粗略转成纯文本，用于自动生成摘要。
  */
-function folio_blog_plain(string $md): string
+function ora_blog_plain(string $md): string
 {
     $s = preg_replace('/```[\s\S]*?```/', ' ', $md) ?? $md;
     $s = preg_replace('#<iframe[\s\S]*?</iframe>#i', ' ', $s) ?? $s;
@@ -1844,14 +1844,14 @@ function folio_blog_plain(string $md): string
 /**
  * 自动摘要：取正文纯文本前 N 个字，尽量在标点处收尾。
  */
-function folio_blog_excerpt(string $md, int $max = 112): string
+function ora_blog_excerpt(string $md, int $max = 112): string
 {
-    $t = folio_blog_plain($md);
+    $t = ora_blog_plain($md);
     if ($t === '') {
         return '';
     }
-    $head = folio_str_limit($t, $max);
-    if (folio_str_limit($t, $max + 1) === $head) {
+    $head = ora_str_limit($t, $max);
+    if (ora_str_limit($t, $max + 1) === $head) {
         return $head;
     }
     if (preg_match('/^(.{50,}?[。！？!?；;])/u', $head, $m)) {
@@ -1867,12 +1867,12 @@ function folio_blog_excerpt(string $md, int $max = 112): string
  * @param mixed $raw
  * @param mixed $title
  */
-function folio_blog_slug($raw, $title = ''): string
+function ora_blog_slug($raw, $title = ''): string
 {
     $s = strtolower(trim((string)(is_scalar($raw) ? $raw : '')));
     $s = preg_replace('/[^a-z0-9]+/', '-', $s) ?? '';
     $s = trim($s, '-');
-    $s = trim(folio_str_limit($s, 56), '-');
+    $s = trim(ora_str_limit($s, 56), '-');
     if ($s !== '' && preg_match('/^[a-z0-9][a-z0-9-]*$/', $s)) {
         return $s;
     }
@@ -1885,7 +1885,7 @@ function folio_blog_slug($raw, $title = ''): string
  * @param array<string, mixed> $in
  * @return array<string, mixed>
  */
-function folio_sanitize_blog(array $in): array
+function ora_sanitize_blog(array $in): array
 {
     $pageRule = ['s', [
         'kicker' => ['t', 16],
@@ -1895,7 +1895,7 @@ function folio_sanitize_blog(array $in): array
         'emptyTitle' => ['t', 40],
         'emptyText' => ['t', 160],
     ]];
-    $page = folio_clean_rule($in['page'] ?? null, $pageRule);
+    $page = ora_clean_rule($in['page'] ?? null, $pageRule);
 
     $colors = ['violet', 'cyan', 'sun', 'coral', 'ink'];
     $catIds = [];
@@ -1907,11 +1907,11 @@ function folio_sanitize_blog(array $in): array
         }
         $id = strtolower(trim((string)(is_scalar($c['id'] ?? null) ? $c['id'] : '')));
         $id = preg_replace('/[^a-z0-9]+/', '-', $id) ?? '';
-        $id = trim(folio_str_limit(trim($id, '-'), 32), '-');
+        $id = trim(ora_str_limit(trim($id, '-'), 32), '-');
         if ($id === '' || isset($catIds[$id])) {
             continue;
         }
-        $name = folio_text($c['name'] ?? '', 16);
+        $name = ora_text($c['name'] ?? '', 16);
         if ($name === '') {
             continue;
         }
@@ -1919,8 +1919,8 @@ function folio_sanitize_blog(array $in): array
         $cats[] = [
             'id' => $id,
             'name' => $name,
-            'en' => folio_text($c['en'] ?? '', 24),
-            'desc' => folio_text($c['desc'] ?? '', 120),
+            'en' => ora_text($c['en'] ?? '', 24),
+            'desc' => ora_text($c['desc'] ?? '', 120),
             'color' => in_array(($c['color'] ?? ''), $colors, true) ? $c['color'] : 'violet',
         ];
     }
@@ -1937,8 +1937,8 @@ function folio_sanitize_blog(array $in): array
         if (!is_array($p) || count($posts) >= 400) {
             continue;
         }
-        $title = folio_text($p['title'] ?? '', 100);
-        $slug = folio_blog_slug($p['slug'] ?? '', $title);
+        $title = ora_text($p['title'] ?? '', 100);
+        $slug = ora_blog_slug($p['slug'] ?? '', $title);
         if (isset($used[$slug])) {
             $base = $slug;
             $n = 2;
@@ -1951,10 +1951,10 @@ function folio_sanitize_blog(array $in): array
         if ($title === '') {
             $title = '未命名文章';
         }
-        $content = folio_text($p['content'] ?? '', 60000, true);
-        $excerpt = folio_text($p['excerpt'] ?? '', 300);
+        $content = ora_text($p['content'] ?? '', 60000, true);
+        $excerpt = ora_text($p['excerpt'] ?? '', 300);
         if ($excerpt === '') {
-            $excerpt = folio_blog_excerpt($content);
+            $excerpt = ora_blog_excerpt($content);
         }
         $cat = is_scalar($p['category'] ?? null) ? (string)$p['category'] : '';
         if (!isset($catIds[$cat])) {
@@ -1962,7 +1962,7 @@ function folio_sanitize_blog(array $in): array
         }
         $tags = [];
         foreach ((is_array($p['tags'] ?? null) ? $p['tags'] : []) as $t) {
-            $t = folio_text($t, 16);
+            $t = ora_text($t, 16);
             if ($t !== '' && !in_array($t, $tags, true) && count($tags) < 12) {
                 $tags[] = $t;
             }
@@ -1971,7 +1971,7 @@ function folio_sanitize_blog(array $in): array
         if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $date, $dm) || !checkdate((int)$dm[2], (int)$dm[3], (int)$dm[1])) {
             $date = gmdate('Y-m-d');
         }
-        $cover = folio_safe_asset_path($p['cover'] ?? '', '');
+        $cover = ora_safe_asset_path($p['cover'] ?? '', '');
         $cw = (int)($p['coverW'] ?? 0);
         $ch = (int)($p['coverH'] ?? 0);
         $posts[] = [
@@ -2004,7 +2004,7 @@ function folio_sanitize_blog(array $in): array
 /**
  * 按「字符」截断 UTF-8 字符串；没有 mbstring / iconv 时用正则兜底，避免把汉字截成半个。
  */
-function folio_str_limit(string $s, int $max): string
+function ora_str_limit(string $s, int $max): string
 {
     if ($max <= 0) {
         return '';
@@ -2029,7 +2029,7 @@ function folio_str_limit(string $s, int $max): string
  *
  * @param mixed $v
  */
-function folio_text($v, int $max, bool $multiline = false): string
+function ora_text($v, int $max, bool $multiline = false): string
 {
     $s = is_scalar($v) ? (string)$v : '';
     $s = str_replace(["\r\n", "\r"], "\n", $s);
@@ -2041,7 +2041,7 @@ function folio_text($v, int $max, bool $multiline = false): string
         $s = preg_replace('/\s+/u', ' ', $s) ?? $s;
     }
     $s = trim($s);
-    return folio_str_limit($s, $max);
+    return ora_str_limit($s, $max);
 }
 
 /**
@@ -2050,9 +2050,9 @@ function folio_text($v, int $max, bool $multiline = false): string
  *
  * @param mixed $v
  */
-function folio_link($v, int $max = 300): string
+function ora_link($v, int $max = 300): string
 {
-    $s = folio_text($v, $max);
+    $s = ora_text($v, $max);
     if ($s === '') {
         return '';
     }
@@ -2068,7 +2068,7 @@ function folio_link($v, int $max = 300): string
  *
  * @param mixed $p
  */
-function folio_safe_remote_image_url($p): ?string
+function ora_safe_remote_image_url($p): ?string
 {
     $p = is_scalar($p) ? trim((string)$p) : '';
     if ($p === '' || strlen($p) > 500 || preg_match('/[\s\x00-\x1f"\'<>\\\\]/', $p)) {
@@ -2099,13 +2099,13 @@ function folio_safe_remote_image_url($p): ?string
  *
  * @param mixed $p
  */
-function folio_safe_image_path($p): ?string
+function ora_safe_image_path($p): ?string
 {
     $raw = is_scalar($p) ? trim((string)$p) : '';
     if ($raw === '' || strpos($raw, '..') !== false) {
         return null;
     }
-    $remote = folio_safe_remote_image_url($raw);
+    $remote = ora_safe_remote_image_url($raw);
     if ($remote !== null) {
         return $remote;
     }
@@ -2123,13 +2123,13 @@ function folio_safe_image_path($p): ?string
  * @param mixed $p
  * @param string $fallback 不合法时返回的默认值
  */
-function folio_safe_asset_path($p, string $fallback = ''): string
+function ora_safe_asset_path($p, string $fallback = ''): string
 {
     $raw = is_scalar($p) ? trim((string)$p) : '';
     if ($raw === '' || strpos($raw, '..') !== false) {
         return $fallback;
     }
-    $remote = folio_safe_remote_image_url($raw);
+    $remote = ora_safe_remote_image_url($raw);
     if ($remote !== null) {
         return $remote;
     }
@@ -2148,7 +2148,7 @@ function folio_safe_asset_path($p, string $fallback = ''): string
  *
  * @return array<string, array<int, mixed>>
  */
-function folio_content_schema(): array
+function ora_content_schema(): array
 {
     $btn = ['s', ['label' => ['t', 24], 'href' => ['l', 160]]];
     $kv = ['s', ['k' => ['t', 24], 'v' => ['t', 200, true]]];
@@ -2369,15 +2369,15 @@ function folio_content_schema(): array
  * @param array<int, mixed> $rule
  * @return mixed
  */
-function folio_clean_rule($val, array $rule)
+function ora_clean_rule($val, array $rule)
 {
     switch ($rule[0]) {
         case 't':
-            return folio_text($val, (int)$rule[1], !empty($rule[2]));
+            return ora_text($val, (int)$rule[1], !empty($rule[2]));
         case 'l':
             // 第二项是数组 → 列表规则 ['l', 元素规则, 最多条数]；否则是链接规则 ['l', 最大字数]
             if (!is_array($rule[1])) {
-                return folio_link($val, (int)$rule[1]);
+                return ora_link($val, (int)$rule[1]);
             }
             $src = is_array($val) ? array_values($val) : [];
             $max = (int)($rule[2] ?? 20);
@@ -2387,7 +2387,7 @@ function folio_clean_rule($val, array $rule)
                     break;
                 }
                 if ($rule[1][0] === 't') {
-                    $s = folio_clean_rule($item, $rule[1]);
+                    $s = ora_clean_rule($item, $rule[1]);
                     if ($s !== '') {
                         $out[] = $s;
                     }
@@ -2395,7 +2395,7 @@ function folio_clean_rule($val, array $rule)
                     if (!is_array($item)) {
                         continue;
                     }
-                    $out[] = folio_clean_rule($item, $rule[1]);
+                    $out[] = ora_clean_rule($item, $rule[1]);
                 }
             }
             return $out;
@@ -2408,12 +2408,12 @@ function folio_clean_rule($val, array $rule)
         case 'e':
             return in_array($val, $rule[1], true) ? $val : $rule[1][0];
         case 'a':
-            return folio_safe_asset_path($val, (string)($rule[1] ?? ''));
+            return ora_safe_asset_path($val, (string)($rule[1] ?? ''));
         case 's':
             $src = is_array($val) ? $val : [];
             $out = [];
             foreach ($rule[1] as $k => $sub) {
-                $out[$k] = folio_clean_rule(array_key_exists($k, $src) ? $src[$k] : null, $sub);
+                $out[$k] = ora_clean_rule(array_key_exists($k, $src) ? $src[$k] : null, $sub);
             }
             return $out;
     }
@@ -2426,7 +2426,7 @@ function folio_clean_rule($val, array $rule)
  * @param array<string, mixed> $in
  * @return array<string, mixed>
  */
-function folio_sanitize_site(array $in): array
+function ora_sanitize_site(array $in): array
 {
     $out = [
         'version' => 2,
@@ -2446,8 +2446,8 @@ function folio_sanitize_site(array $in): array
         if (!preg_match('/^[a-z0-9][a-z0-9-]{0,47}$/', $id) || isset($seen[$id])) {
             continue;
         }
-        $card = folio_safe_image_path($w['card'] ?? '');
-        $full = folio_safe_image_path($w['full'] ?? '');
+        $card = ora_safe_image_path($w['card'] ?? '');
+        $full = ora_safe_image_path($w['full'] ?? '');
         if ($card === null || $full === null) {
             continue;
         }
@@ -2456,19 +2456,19 @@ function folio_sanitize_site(array $in): array
         $exifIn = is_array($w['exif'] ?? null) ? array_values($w['exif']) : [];
         $exif = [];
         for ($i = 0; $i < 4; $i++) {
-            $exif[] = folio_text($exifIn[$i] ?? '', 24);
+            $exif[] = ora_text($exifIn[$i] ?? '', 24);
         }
         $cw = (int)($w['cw'] ?? 0);
         $ch = (int)($w['ch'] ?? 0);
 
         $out['works'][] = [
             'slug' => $id,
-            'zh' => folio_text($w['zh'] ?? '', 40) ?: '未命名',
-            'en' => folio_text($w['en'] ?? '', 60),
+            'zh' => ora_text($w['zh'] ?? '', 40) ?: '未命名',
+            'en' => ora_text($w['en'] ?? '', 60),
             'cat' => in_array(($w['cat'] ?? ''), ['landscape', 'architecture', 'city', 'daily'], true) ? $w['cat'] : 'landscape',
-            'place' => folio_text($w['place'] ?? '', 24),
-            'spot' => folio_text($w['spot'] ?? '', 24),
-            'year' => folio_text($w['year'] ?? '', 12),
+            'place' => ora_text($w['place'] ?? '', 24),
+            'spot' => ora_text($w['spot'] ?? '', 24),
+            'year' => ora_text($w['year'] ?? '', 12),
             'exif' => $exif,
             'size' => in_array(($w['size'] ?? ''), ['w3', 'w4', 'w5', 'w6', 'w7', 'w8'], true) ? $w['size'] : 'w4',
             'ratio' => in_array(($w['ratio'] ?? ''), ['r32', 'r43', 'r34', 'r45', 'r11', 'r169'], true) ? $w['ratio'] : 'r43',
@@ -2477,8 +2477,8 @@ function folio_sanitize_site(array $in): array
             'ch' => $ch > 0 ? min(8000, $ch) : 900,
             'card' => $card,
             'full' => $full,
-            'alt' => folio_text($w['alt'] ?? '', 120),
-            'desc' => folio_text($w['desc'] ?? '', 400, true),
+            'alt' => ora_text($w['alt'] ?? '', 120),
+            'desc' => ora_text($w['desc'] ?? '', 400, true),
         ];
     }
 
@@ -2504,7 +2504,7 @@ function folio_sanitize_site(array $in): array
             continue;
         }
         $stops[] = [
-            'name' => folio_text($s['name'] ?? '', 16),
+            'name' => ora_text($s['name'] ?? '', 16),
             'x' => round(min(320.0, max(0.0, (float)($s['x'] ?? 0))), 1),
             'y' => round(min(74.0, max(6.0, (float)($s['y'] ?? 0))), 1),
         ];
@@ -2516,8 +2516,8 @@ function folio_sanitize_site(array $in): array
             continue;
         }
         $specs[] = [
-            'k' => folio_text($s['k'] ?? '', 20),
-            'v' => folio_text($s['v'] ?? '', 80),
+            'k' => ora_text($s['k'] ?? '', 20),
+            'v' => ora_text($s['v'] ?? '', 80),
         ];
     }
 
@@ -2546,33 +2546,33 @@ function folio_sanitize_site(array $in): array
 
     $out['journey'] = [
         'enabled' => !array_key_exists('enabled', $jIn) || !empty($jIn['enabled']),
-        'metaLeft' => folio_text($jIn['metaLeft'] ?? '', 80),
-        'metaRight' => folio_text($jIn['metaRight'] ?? '', 80),
-        'kicker' => folio_text($jIn['kicker'] ?? '', 60),
-        'titleLine1' => folio_text($jIn['titleLine1'] ?? '', 24),
-        'titleLine2' => folio_text($jIn['titleLine2'] ?? '', 30),
-        'accent' => folio_text($jIn['accent'] ?? '', 12),
-        'en' => folio_text($jIn['en'] ?? '', 90),
-        'desc' => folio_text($jIn['desc'] ?? '', 400, true),
+        'metaLeft' => ora_text($jIn['metaLeft'] ?? '', 80),
+        'metaRight' => ora_text($jIn['metaRight'] ?? '', 80),
+        'kicker' => ora_text($jIn['kicker'] ?? '', 60),
+        'titleLine1' => ora_text($jIn['titleLine1'] ?? '', 24),
+        'titleLine2' => ora_text($jIn['titleLine2'] ?? '', 30),
+        'accent' => ora_text($jIn['accent'] ?? '', 12),
+        'en' => ora_text($jIn['en'] ?? '', 90),
+        'desc' => ora_text($jIn['desc'] ?? '', 400, true),
         'route' => [
-            'capLeft' => folio_text($rIn['capLeft'] ?? '', 80),
-            'capRight' => folio_text($rIn['capRight'] ?? '', 40),
+            'capLeft' => ora_text($rIn['capLeft'] ?? '', 80),
+            'capRight' => ora_text($rIn['capRight'] ?? '', 40),
             'stops' => $stops,
         ],
         'specs' => $specs,
         'frames' => $frames,
-        'moreText' => folio_text($jIn['moreText'] ?? '', 60),
+        'moreText' => ora_text($jIn['moreText'] ?? '', 60),
         'moreFilter' => $mf,
     ];
 
     // 页面内容（site / home / projects / …）：按 schema 逐项清洗
-    foreach (folio_content_schema() as $key => $rule) {
-        $out[$key] = folio_clean_rule($in[$key] ?? null, $rule);
+    foreach (ora_content_schema() as $key => $rule) {
+        $out[$key] = ora_clean_rule($in[$key] ?? null, $rule);
     }
 
     // 页面板块顺序 / 显隐（layout）与主导航栏目顺序（nav）
-    $out['layout'] = folio_sanitize_layout($in['layout'] ?? null);
-    $out['nav'] = folio_sanitize_nav($in['nav'] ?? null);
+    $out['layout'] = ora_sanitize_layout($in['layout'] ?? null);
+    $out['nav'] = ora_sanitize_nav($in['nav'] ?? null);
 
     return $out;
 }
@@ -2583,7 +2583,7 @@ function folio_sanitize_site(array $in): array
  *
  * @return array<string, array<int, string>>
  */
-function folio_layout_pages(): array
+function ora_layout_pages(): array
 {
     return [
         'home' => ['hero', 'marquee', 'about', 'work', 'photo', 'skills', 'blog', 'stats', 'follow', 'contact'],
@@ -2604,7 +2604,7 @@ function folio_layout_pages(): array
  *
  * @return array<int, string>
  */
-function folio_nav_ids(): array
+function ora_nav_ids(): array
 {
     return ['home', 'blog', 'works', 'photo', 'service', 'about', 'follow'];
 }
@@ -2615,11 +2615,11 @@ function folio_nav_ids(): array
  * @param mixed $in
  * @return array<string, array{order: array<int, string>, hidden: array<int, string>}>
  */
-function folio_sanitize_layout($in): array
+function ora_sanitize_layout($in): array
 {
     $in = is_array($in) ? $in : [];
     $out = [];
-    foreach (folio_layout_pages() as $page => $def) {
+    foreach (ora_layout_pages() as $page => $def) {
         $src = isset($in[$page]) && is_array($in[$page]) ? $in[$page] : [];
         $order = [];
         foreach ((is_array($src['order'] ?? null) ? $src['order'] : []) as $id) {
@@ -2651,10 +2651,10 @@ function folio_sanitize_layout($in): array
  * @param mixed $in
  * @return array{order: array<int, string>}
  */
-function folio_sanitize_nav($in): array
+function ora_sanitize_nav($in): array
 {
     $in = is_array($in) ? $in : [];
-    $def = folio_nav_ids();
+    $def = ora_nav_ids();
     $order = [];
     foreach ((is_array($in['order'] ?? null) ? $in['order'] : []) as $id) {
         $id = is_scalar($id) ? (string)$id : '';
@@ -2676,7 +2676,7 @@ function folio_sanitize_nav($in): array
  * @param mixed $node
  * @param array<string, bool> $set
  */
-function folio_collect_uploads($node, array &$set): void
+function ora_collect_uploads($node, array &$set): void
 {
     if (is_string($node)) {
         if (strpos($node, 'uploads/') === 0 && preg_match('#^uploads/[a-z0-9][a-z0-9_.-]*\.(webp|jpe?g|png|gif)$#', $node)) {
@@ -2686,7 +2686,7 @@ function folio_collect_uploads($node, array &$set): void
     }
     if (is_array($node)) {
         foreach ($node as $v) {
-            folio_collect_uploads($v, $set);
+            ora_collect_uploads($v, $set);
         }
     }
 }
@@ -2695,7 +2695,7 @@ function folio_collect_uploads($node, array &$set): void
    程序更新（纯 PHP 解压 ZIP，不依赖 zip 扩展；只需要 zlib 的 gzinflate）
    -------------------------------------------------------------------------- */
 
-function folio_rmdir(string $dir): void
+function ora_rmdir(string $dir): void
 {
     if (!is_dir($dir)) {
         return;
@@ -2708,7 +2708,7 @@ function folio_rmdir(string $dir): void
             }
             $path = $dir . '/' . $it;
             if (is_dir($path) && !is_link($path)) {
-                folio_rmdir($path);
+                ora_rmdir($path);
             } else {
                 @unlink($path);
             }
@@ -2720,7 +2720,7 @@ function folio_rmdir(string $dir): void
 /**
  * 当前 PHP 进程的运行用户（权限不足时用来告诉用户该把站点目录交给谁）。
  */
-function folio_process_user(): string
+function ora_process_user(): string
 {
     if (function_exists('posix_geteuid') && function_exists('posix_getpwuid')) {
         $u = @posix_getpwuid(@posix_geteuid());
@@ -2744,7 +2744,7 @@ function folio_process_user(): string
 /**
  * 某个路径的属主名（拿不到时返回空字符串）。
  */
-function folio_path_owner(string $path): string
+function ora_path_owner(string $path): string
 {
     if (!function_exists('posix_getpwuid')) {
         return '';
@@ -2763,7 +2763,7 @@ function folio_path_owner(string $path): string
  *   （Windows 的只读属性会阻止 rename / unlink，所以 Windows 下直接判为不可写）。
  * - 文件不存在：最近的已存在父目录可写即可（必要时创建目录）。
  */
-function folio_update_can_write(string $root, string $rel): bool
+function ora_update_can_write(string $root, string $rel): bool
 {
     $dst = $root . '/' . $rel;
     if (is_file($dst)) {
@@ -2794,13 +2794,13 @@ function folio_update_can_write(string $root, string $rel): bool
  * rename 失败时退回原地直接 copy —— Windows 下正在执行的脚本（后台更新入口 admin/api.php 自身）
  * 不能被 rename 覆盖，但可以原地写入；这里绝不能先删除目标文件，否则会把正在运行的脚本删掉。
  */
-function folio_update_place(string $src, string $dst): bool
+function ora_update_place(string $src, string $dst): bool
 {
     $dir = dirname($dst);
     if (!is_dir($dir) && !@mkdir($dir, 0755, true) && !is_dir($dir)) {
         return false;
     }
-    $tmpDst = $dir . '/.folio-update-' . bin2hex(random_bytes(4)) . '.tmp';
+    $tmpDst = $dir . '/.ora-update-' . bin2hex(random_bytes(4)) . '.tmp';
     if (@copy($src, $tmpDst)) {
         if (@rename($tmpDst, $dst)) {
             return true;
@@ -2818,17 +2818,17 @@ function folio_update_place(string $src, string $dst): bool
  *
  * @param array<int, string> $failed
  */
-function folio_update_perm_message(string $root, array $failed, string $prefix = '没有写入权限'): string
+function ora_update_perm_message(string $root, array $failed, string $prefix = '没有写入权限'): string
 {
     $all = array_values($failed);
     $n = count($all);
     $shown = array_slice($all, 0, 12);
     $more = $n > count($shown) ? ' 等共 ' . $n . ' 个文件' : '';
     $sample = $root . '/' . ($all[0] ?? '');
-    $user = folio_process_user();
-    $owner = folio_path_owner(is_file($sample) ? $sample : $root);
+    $user = ora_process_user();
+    $owner = ora_path_owner(is_file($sample) ? $sample : $root);
     if ($owner === '') {
-        $owner = folio_path_owner($root);
+        $owner = ora_path_owner($root);
     }
     $msg = $prefix . '：' . implode('、', $shown) . $more . '。';
     $msg .= '当前 PHP 运行用户为 ' . $user;
@@ -2846,7 +2846,7 @@ function folio_update_perm_message(string $root, array $failed, string $prefix =
  * @return array<int, array{name:string, method:int, crc:int, csize:int, usize:int, offset:int}>
  * @throws RuntimeException
  */
-function folio_zip_parse(string $zipPath): array
+function ora_zip_parse(string $zipPath): array
 {
     $fh = @fopen($zipPath, 'rb');
     if (!$fh) {
@@ -2942,7 +2942,7 @@ function folio_zip_parse(string $zipPath): array
 /**
  * 规范化压缩包里的文件路径：统一斜杠、去掉开头的 / 与 ./；目录条目与不安全路径返回 null。
  */
-function folio_zip_clean_name(string $name): ?string
+function ora_zip_clean_name(string $name): ?string
 {
     if (!preg_match('//u', $name)) {
         return null;
@@ -2981,7 +2981,7 @@ function folio_zip_clean_name(string $name): ?string
 /**
  * 更新包里的某个路径怎么处理：ok = 覆盖；protected = 用户数据/data/uploads（跳过）；bad = 不允许的文件类型。
  */
-function folio_update_classify(string $rel): string
+function ora_update_classify(string $rel): string
 {
     $rel = strtolower(str_replace('\\', '/', $rel));
     $first = explode('/', $rel)[0];
@@ -3007,14 +3007,14 @@ function folio_update_classify(string $rel): string
  * @return array{files: array<int, string>, skipped: array<int, string>, bad: array<int, string>}
  * @throws RuntimeException
  */
-function folio_zip_extract(string $zipPath, string $destDir): array
+function ora_zip_extract(string $zipPath, string $destDir): array
 {
-    $entries = folio_zip_parse($zipPath);
+    $entries = ora_zip_parse($zipPath);
 
     // 先整理路径：目录条目丢弃，非法路径丢弃
     $files = [];
     foreach ($entries as $e) {
-        $clean = folio_zip_clean_name($e['name']);
+        $clean = ora_zip_clean_name($e['name']);
         if ($clean === null) {
             continue;
         }
@@ -3024,7 +3024,7 @@ function folio_zip_extract(string $zipPath, string $destDir): array
         throw new RuntimeException('压缩包里没有可用的文件。');
     }
 
-    // 如果所有文件都在同一个一级目录里（比如 folio-site/index.html），去掉这个前缀
+    // 如果所有文件都在同一个一级目录里（比如 orafolio/index.html），去掉这个前缀
     $firsts = [];
     $allNested = true;
     foreach ($files as $f) {
@@ -3053,7 +3053,7 @@ function folio_zip_extract(string $zipPath, string $destDir): array
         if ($rel === '') {
             continue;
         }
-        $kind = folio_update_classify($rel);
+        $kind = ora_update_classify($rel);
         if ($kind === 'protected') {
             $skipped[] = $rel;
             continue;
@@ -3156,14 +3156,14 @@ function folio_zip_extract(string $zipPath, string $destDir): array
 /**
  * 从解压出的 admin/lib.php 里读取新版本号。
  */
-function folio_update_detect_version(string $tmpDir): string
+function ora_update_detect_version(string $tmpDir): string
 {
     $lib = $tmpDir . '/admin/lib.php';
     if (!is_file($lib)) {
         return '';
     }
     $src = (string)@file_get_contents($lib, false, null, 0, 20000);
-    if (preg_match("/const\\s+FOLIO_VERSION\\s*=\\s*'([0-9A-Za-z._-]{1,20})'/", $src, $m)) {
+    if (preg_match("/const\\s+ORA_VERSION\\s*=\\s*'([0-9A-Za-z._-]{1,20})'/", $src, $m)) {
         return $m[1];
     }
     return '';

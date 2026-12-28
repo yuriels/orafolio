@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/lib.php';
 
-if (folio_is_installed()) {
+if (ora_is_installed()) {
     header('Location: index.php');
     exit;
 }
@@ -17,22 +17,22 @@ header('Cache-Control: no-store');
 header('X-Frame-Options: DENY');
 header('X-Content-Type-Options: nosniff');
 
-$checks = folio_env_checks();
-$canInstall = folio_checks_pass($checks);
+$checks = ora_env_checks();
+$canInstall = ora_checks_pass($checks);
 $errors = [];
 $done = false;
 $step = $canInstall ? 2 : 1;
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
-    if (!is_dir(folio_data_dir())) {
-        @mkdir(folio_data_dir(), 0755, true);
+    if (!is_dir(ora_data_dir())) {
+        @mkdir(ora_data_dir(), 0755, true);
     }
     // 串行化并发安装，并在拿到锁后重新检查安装状态（防止竞态下被抢先写入配置）
-    $lockFh = @fopen(folio_data_dir() . '/tmp-install.lock', 'c');
+    $lockFh = @fopen(ora_data_dir() . '/tmp-install.lock', 'c');
     if ($lockFh) {
         @flock($lockFh, LOCK_EX);
     }
-    if (folio_is_installed()) {
+    if (ora_is_installed()) {
         if ($lockFh) {
             @flock($lockFh, LOCK_UN);
             @fclose($lockFh);
@@ -40,8 +40,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         header('Location: index.php');
         exit;
     }
-    $checks = folio_env_checks();
-    $canInstall = folio_checks_pass($checks);
+    $checks = ora_env_checks();
+    $canInstall = ora_checks_pass($checks);
     $pw = isset($_POST['password']) && is_string($_POST['password']) ? $_POST['password'] : '';
     $pw2 = isset($_POST['password2']) && is_string($_POST['password2']) ? $_POST['password2'] : '';
 
@@ -58,17 +58,17 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     }
 
     if (!$errors) {
-        if (!is_dir(folio_data_dir())) {
-            @mkdir(folio_data_dir(), 0755, true);
+        if (!is_dir(ora_data_dir())) {
+            @mkdir(ora_data_dir(), 0755, true);
         }
-        if (!is_dir(folio_uploads_dir())) {
-            @mkdir(folio_uploads_dir(), 0755, true);
+        if (!is_dir(ora_uploads_dir())) {
+            @mkdir(ora_uploads_dir(), 0755, true);
         }
-        folio_ensure_protection_files();
+        ora_ensure_protection_files();
 
         $cfg = [
             'installed' => true,
-            'version' => FOLIO_VERSION,
+            'version' => ORA_VERSION,
             'password_hash' => password_hash($pw, PASSWORD_DEFAULT),
             'secret' => bin2hex(random_bytes(32)),
             'installed_at' => date('c'),
@@ -79,21 +79,21 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             . "// 建议安装完成后删除 admin/install.php，重设密码时再临时上传。\n"
             . "return " . var_export($cfg, true) . ";\n";
         // 先写临时文件再原子替换，避免写入中途失败留下半截 config.php 而重新开放安装
-        $tmp = folio_config_path() . '.tmp-' . bin2hex(random_bytes(4));
-        $written = @file_put_contents($tmp, $php, LOCK_EX) !== false && @rename($tmp, folio_config_path());
+        $tmp = ora_config_path() . '.tmp-' . bin2hex(random_bytes(4));
+        $written = @file_put_contents($tmp, $php, LOCK_EX) !== false && @rename($tmp, ora_config_path());
         if (!$written) {
             @unlink($tmp);
             $errors[] = '无法写入 data/config.php，请检查 data/ 目录写入权限（宝塔：文件 → 权限 → 755，所有者 www）。';
         } else {
-            @chmod(folio_config_path(), 0640);
+            @chmod(ora_config_path(), 0640);
             if (function_exists('opcache_invalidate')) {
-                @opcache_invalidate(folio_config_path(), true);
+                @opcache_invalidate(ora_config_path(), true);
             }
-            if (!is_file(folio_site_path()) && is_file(folio_seed_path())) {
-                @copy(folio_seed_path(), folio_site_path());
+            if (!is_file(ora_site_path()) && is_file(ora_seed_path())) {
+                @copy(ora_seed_path(), ora_site_path());
             }
-            if (!is_file(folio_blog_path()) && is_file(folio_blog_seed_path())) {
-                @copy(folio_blog_seed_path(), folio_blog_path());
+            if (!is_file(ora_blog_path()) && is_file(ora_blog_seed_path())) {
+                @copy(ora_blog_seed_path(), ora_blog_path());
             }
             $done = true;
             $step = 3;
@@ -244,7 +244,7 @@ $ver = PHP_VERSION;
         <a class="btn btn--primary" href="index.php">进入后台 <span aria-hidden="true">→</span></a>
         <a class="btn btn--ghost" href="../index.html">查看网站</a>
       </div>
-      <div class="foot">PHP <?= folio_h($ver) ?> · LINYAO Admin v<?= folio_h(FOLIO_VERSION) ?></div>
+      <div class="foot">PHP <?= ora_h($ver) ?> · LINYAO Admin v<?= ora_h(ORA_VERSION) ?></div>
     </section>
 <?php else: ?>
     <section class="card">
@@ -263,8 +263,8 @@ $ver = PHP_VERSION;
 ?>
         <li class="<?= $cls ?>">
           <span class="mark" aria-hidden="true"><?= $mark ?></span>
-          <strong><?= folio_h((string)$c['label']) ?><?= $rubric ?></strong>
-          <small><?= folio_h((string)$c['detail']) ?></small>
+          <strong><?= ora_h((string)$c['label']) ?><?= $rubric ?></strong>
+          <small><?= ora_h((string)$c['detail']) ?></small>
         </li>
 <?php endforeach; ?>
       </ul>
@@ -273,7 +273,7 @@ $ver = PHP_VERSION;
       <div class="errors" role="alert">
         <ul>
 <?php foreach ($errors as $e): ?>
-          <li><?= folio_h($e) ?></li>
+          <li><?= ora_h($e) ?></li>
 <?php endforeach; ?>
         </ul>
       </div>

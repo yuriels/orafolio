@@ -1834,7 +1834,7 @@
      ------------------------------------------------------------------------ */
   const CONTENT_KEYS = ['site', 'home', 'projects', 'projectsPage', 'skills', 'servicePage', 'stats', 'social', 'followPage', 'aboutPage', 'contactPage', 'qrcodePage', 'photoPage'];
 
-  // 页面板块 / 导航栏默认顺序（与 admin/lib.php 的 folio_layout_pages() / folio_nav_ids() 对应）
+  // 页面板块 / 导航栏默认顺序（与 admin/lib.php 的 ora_layout_pages() / ora_nav_ids() 对应）
   const NAV_IDS = ['home', 'blog', 'works', 'photo', 'service', 'about', 'follow'];
 
   // 规整板块顺序：只保留本页合法的板块 id、去重，缺失的按默认顺序补在后面
@@ -1890,7 +1890,7 @@
       const sorted = g.els.slice().sort((a, b) => (rank(a) - rank(b)) || (slots.indexOf(a) - slots.indexOf(b)));
       if (sorted.every((el, i) => el === slots[i])) return;
       const markers = slots.map((el) => {
-        const m = document.createComment('folio-order');
+        const m = document.createComment('ora-order');
         parent.insertBefore(m, el);
         return m;
       });
@@ -2097,7 +2097,7 @@
     try {
       fn();
     } catch (err) {
-      console.error(`[folio] ${name} 初始化失败：`, err);
+      console.error(`[ora] ${name} 初始化失败：`, err);
     }
   };
 
@@ -4711,7 +4711,7 @@
       const msg = e.data;
       if (!msg || typeof msg !== 'object') return;
 
-      if (msg.type === 'folio:preview-data') {
+      if (msg.type === 'ora:preview-data') {
         const hasBlog = !!(msg.blog && typeof msg.blog === 'object');
         if (!STATE) {
           const pending = normalizeData(msg.data);
@@ -4723,16 +4723,16 @@
           applyData(msg.data);
           if (hasBlog) applyBlog(msg.blog);
         } catch (err) {
-          console.error('[folio] 预览更新失败：', err);
+          console.error('[ora] 预览更新失败：', err);
         }
-      } else if (msg.type === 'folio:preview-scroll') {
+      } else if (msg.type === 'ora:preview-scroll') {
         previewScroll(msg.selector);
       }
     });
 
     const ready = () => {
       try {
-        window.parent.postMessage({ type: 'folio:preview-ready' }, location.origin);
+        window.parent.postMessage({ type: 'ora:preview-ready' }, location.origin);
       } catch (err) {
         /* 忽略 */
       }
@@ -4747,7 +4747,7 @@
      - 到达：目标页用同一编号与颜色幕布短暂停留后向上揭开
      - 修饰键点击 / 新窗口链接 / prefers-reduced-motion 一律走浏览器默认行为
      ------------------------------------------------------------------------ */
-  const AGG_ENTER_KEY = 'folio.enter';
+  const AGG_ENTER_KEY = 'ora.enter';
   const AGG_ACCENTS = ['violet', 'cyan', 'sun', 'coral', 'light', 'ink'];
   const AGG_EASE = 'cubic-bezier(.76, 0, .24, 1)';
 

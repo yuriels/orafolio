@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/lib.php';
 
-if (!folio_is_installed()) {
+if (!ora_is_installed()) {
     header('Location: install.php');
     exit;
 }
@@ -21,10 +21,10 @@ header('Cache-Control: no-store');
   <title>后台管理 · LINYAO</title>
   <meta name="color-scheme" content="light dark">
   <script>
-    /* 绘制前套用外观主题（localStorage: folio.admin.theme），避免刷新时闪一下浅色 */
+    /* 绘制前套用外观主题（localStorage: ora.admin.theme），避免刷新时闪一下浅色 */
     (function () {
       try {
-        var m = localStorage.getItem('folio.admin.theme');
+        var m = localStorage.getItem('ora.admin.theme');
         if (m !== 'light' && m !== 'dark' && m !== 'auto') m = 'light';
         var d = m === 'auto' ? (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : m;
         var e = document.documentElement;
