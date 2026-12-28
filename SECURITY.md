@@ -8,7 +8,7 @@ Folio Site 是一个纯 PHP 的个人站与后台模板。部署前请阅读下�
 2. **使用 HTTPS**：会话 Cookie 在 HTTPS 下自动带 `Secure`；后台登录密码不要在明文 HTTP 下提交。
 3. **修改后台密码**：不要使用示例或弱密码；密码只保存在 `data/config.php`（由安装向导生成，权限 0640）。
 4. **不要把敏感文件提交进仓库**：`.gitignore` 已忽略 `data/config.php`、`data/config.php.tmp-*`、`data/backups/`、`data/pixora-media.json`、`data/tmp-*` 与 `uploads/` 下的上传文件；打包发布前也请确认交付目录里没有这些文件。
-5. **Nginx 用户**：Nginx 不读 `.htaccess`，请按 README「后台安装」第 6 步加入规则（默认拒绝整个 `/data/`，只放行 `site.json` 与 `blog.json`；屏蔽 `admin/seed.json`、`admin/blog-seed.json`；禁止 `uploads/` 下执行脚本）。
+5. **Nginx 用户**：Nginx 不读 `.htaccess`，请按 README「Nginx 配置」一节加入规则（默认拒绝整个 `/data/`，只放行 `site.json` 与 `blog.json`；屏蔽 `admin/seed.json`、`admin/blog-seed.json`；禁止 `uploads/` 下执行脚本）。
 6. **后台入口**：可以为 `/admin/` 在 Nginx 上增加 IP 白名单、Basic Auth 或限速作为额外一层防护。
 7. **修改占位信息**：默认身份、邮箱、域名、备案号、GitHub 账号与占位图片都是虚构示例，上线前替换为自己的内容；`mailer.php` 的 `$to`、`$fromDomain` 也要改成自己的邮箱与域名并配置 SPF / DKIM。
 8. **图床地址与凭据**：Pixora 站点地址与自定义图床的上传接口地址都只接受能解析到公网 IP 的 `http(s)` 主机（拒绝 localhost、内网、回环、链路本地与保留地址），出站请求不跟随重定向；同一驱动下更改地址时必须重新填写令牌，旧令牌不会发往新主机。Pixora 令牌、自定义接口的访问令牌以及可能含密钥的附加请求头 / 附加表单字段都只保存在服务器端 `data/config.php`（权限 0640），仅已登录管理员可读取状态（令牌只显示打码值），部署时不要把它们提交进仓库。
